@@ -30,6 +30,21 @@
   \kern-3pt
   \hrule width 2in height 0.4pt
   \kern 2.6pt}
+% Conference mode clears the headers and uses empty footers. Show a centered page number.
+\makeatletter
+\newcommand{\IEEEpagenumber}{\hfil\@IEEEfooterstyle\thepage\hfil}
+\def\ps@headings{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\IEEEpagenumber}%
+  \let\@evenfoot\@oddfoot}
+\def\ps@IEEEtitlepagestyle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\IEEEpagenumber}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{headings}
 
 \begin{document}
 \title{\fontsize{26}{30}\selectfont Skill or Luck? Statistical Limits of Judging a Poker Player%
