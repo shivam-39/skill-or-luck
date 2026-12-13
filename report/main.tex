@@ -25,9 +25,15 @@
 \renewcommand{\dblfloatpagefraction}{0.8}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\textfraction}{0.1}
+% The IEEE class leaves \thanks with no rule. Draw the usual short line above it.
+\renewcommand{\footnoterule}{%
+  \kern-3pt
+  \hrule width 2in height 0.4pt
+  \kern 2.6pt}
 
 \begin{document}
-\title{\fontsize{26}{30}\selectfont Skill or Luck? Statistical Limits of Judging a Poker Player}
+\title{\fontsize{26}{30}\selectfont Skill or Luck? Statistical Limits of Judging a Poker Player%
+\thanks{Code: \url{https://github.com/shivam-39/skill-or-luck}. Deployed App: \url{https://shivam-39-skill-or-luck-appstreamlit-app-4rtbsh.streamlit.app/}} }
 \author{
 \IEEEauthorblockN{Aditi Pagey}
 \IEEEauthorblockA{University of California San Diego\\ apagey@ucsd.edu}
