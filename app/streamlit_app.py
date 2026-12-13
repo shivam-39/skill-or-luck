@@ -1,14 +1,34 @@
-"""Skill or Luck? -- landing page. Run: streamlit run app/streamlit_app.py"""
+"""Skill or Luck? Run: streamlit run app/streamlit_app.py"""
 import streamlit as st
 
-st.set_page_config(page_title="Skill or Luck?", page_icon="🃏")
-st.title("Skill or Luck?")
-st.markdown("""
-How many poker hands does it take to tell a winning player from a lucky one?
+st.set_page_config(page_icon=":material/playing_cards:", layout="wide")
 
-- **Dashboard**: see how win rate, variance and sample size interact.
-- **Skill or Luck?**: look at real simulated results and guess whether the player is a long-run winner,
-  then compare your guesses with a Bayesian posterior.
+page = st.navigation(
+    [
+        st.Page(
+            "app_pages/dashboard.py",
+            title="Dashboard",
+            icon=":material/query_stats:",
+            url_path="Dashboard",
+            default=True,
+            help=(
+                "See how win rate, variance, sample size, and bankroll change "
+                "the chance of ruin and the hands needed to detect an edge."
+            ),
+        ),
+        st.Page(
+            "app_pages/skill_or_luck.py",
+            title="Skill or luck?",
+            icon=":material/playing_cards:",
+            url_path="Skill_or_Luck",
+            help=(
+                "Guess whether a simulated player is a long-run winner from their "
+                "profit curve, then compare your guess with the Bayesian posterior."
+            ),
+        ),
+    ],
+    position="top",
+)
 
-Pick a page in the sidebar.
-""")
+st.title(page.title, icon=page.icon)
+page.run()
