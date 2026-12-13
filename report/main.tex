@@ -1,6 +1,6 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
-\usepackage{amsmath,graphicx,booktabs,xcolor}
+\usepackage{amsmath,graphicx,booktabs,xcolor,float}
 \usepackage{newtxtext,newtxmath}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
@@ -9,6 +9,15 @@
 \newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textbf{\textcolor{red}{??\detokenize{#1}}}\fi}
 \makeatother
 \newcommand{\bbh}{\,bb/100}
+% a little more air than the IEEEtran default
+\linespread{1.06}
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{14pt plus 2pt minus 4pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\arraystretch}{1.1}
 % allow two wide figures at the top of a page so all figures stay inside the main text
 \setcounter{dbltopnumber}{2}
 \renewcommand{\dbltopfraction}{0.9}
@@ -44,7 +53,6 @@
 
 % Additional material: not part of the 10-page main text.
 \clearpage
-\onecolumn
 \appendices
 \input{sections/A_additional}
 \input{sections/A_problems}

@@ -4,7 +4,7 @@
 
 Much of a hand's result is luck that we can measure, so we can remove it without changing the mean.
 
-\paragraph{All-in adjustment.}
+\paragraph{All-in adjustment}
 When an all-in is called, no decisions remain. We replace the realized profit $X_i$ by its expectation given everything known at that moment,
 \[
 \tilde X_i = e_i P_i - I_i \quad\text{(all-in hands)}, \qquad \tilde X_i = X_i \quad\text{(otherwise)},
@@ -13,7 +13,7 @@ where $e_i$ is hero's equity against the villain's actual cards, $P_i$ the pot a
 The tower property gives $\mathbb{E}[\tilde X] = \mathbb{E}[X]$ (Problem~3) and the law of total variance gives $\operatorname{Var}(\tilde X) \le \operatorname{Var}(X)$ (Problem~4). The gain only comes from all-in hands.
 Pre-flop all-ins use a 5,000-sample Monte Carlo equity, which is unbiased.
 
-\paragraph{Card-luck control variate.}
+\paragraph{Card-luck control variate}
 Let $E_i$ be hero's pre-flop equity against the villain's actual hole cards. Swapping the two hands maps $E$ to $1 - E$ and is equally likely, so $\mathbb{E}[E_i] = 0.5$ exactly. We use
 \[
 Y_i = \tilde X_i - c\,(E_i - 0.5), \qquad c = \frac{\operatorname{Cov}(\tilde X, E)}{\operatorname{Var}(E)}.

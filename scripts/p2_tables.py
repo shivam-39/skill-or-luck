@@ -28,11 +28,15 @@ def fmt(x, d=3):
     return f"{x:.{d}f}"
 
 
-def table(caption, label, header, rows, align):
+def table(caption, label, header, rows, align, wide=False):
+    """Non-floating table (float package, [H]) so the appendix flows in order; wide tables are scaled to the column."""
     body = "\n".join(" & ".join(r) + r" \\" for r in rows)
-    return (f"\\begin{{table}}[h]\n\\centering\\small\n\\caption{{{caption}}}\\label{{{label}}}\n"
-            f"\\begin{{tabular}}{{{align}}}\n\\toprule\n{' & '.join(header)} \\\\\n\\midrule\n{body}\n"
-            f"\\bottomrule\n\\end{{tabular}}\n\\end{{table}}\n")
+    tab = (f"\\begin{{tabular}}{{{align}}}\n\\toprule\n{' & '.join(header)} \\\\\n\\midrule\n{body}\n"
+           f"\\bottomrule\n\\end{{tabular}}")
+    if wide:
+        tab = f"{{\\footnotesize\\setlength{{\\tabcolsep}}{{3pt}}{tab}}}"
+    return (f"\\begin{{table}}[H]\n\\centering\\small\\renewcommand{{\\arraystretch}}{{1.15}}\n"
+            f"\\caption{{{caption}}}\\label{{{label}}}\n{tab}\n\\end{{table}}\n")
 
 
 def main():
@@ -47,36 +51,37 @@ def main():
                          f"{100 * (r.n_empirical / r.n_formula - 1):+.1f}\\%"] for r in t.itertuples()], "rrrr"))
 
     t = csv("e2_coverage", "table_coverage")
-    names = {"clt": "CLT", "t": "$t$", "boot": "Percentile bootstrap", "block": "Block bootstrap"}
+    names = {"clt": "CLT", "t": "$t$", "boot": "Percentile boot.", "block": "Block boot."}
     ns = sorted(t.n.unique())
     rows = []
     for m in [m for m in names if m in set(t.method)]:
         g = t[t.method == m].set_index("n")
-        rows.append([names[m]] + [f"{g.loc[n, 'coverage']:.3f} ({g.loc[n, 'mc_se']:.3f})" for n in ns])
-    parts.append(table("E2: coverage of nominal 95\\% intervals (Monte Carlo s.e.\\ in brackets).", "tab:a_e2",
-                       ["Interval"] + [f"$n={n:,}$".replace(",", "{,}") for n in ns], rows, "l" + "c" * len(ns)))
+        rows.append([names[m]] + [f"{g.loc[n, 'coverage']:.3f}" for n in ns])
+    parts.append(table("E2: coverage of nominal 95\\% intervals. Monte Carlo s.e.: about 0.005 for the CLT and $t$ intervals "
+                       "($R=2000$) and 0.010--0.014 for the bootstraps ($R=400$).", "tab:a_e2",
+                       ["Interval ($n$)"] + [(f"{n // 1000}k") for n in ns], rows, "l" + "c" * len(ns), wide=True))
 
     t = csv("e4_peeking_sprt", "table_peeking")
     parts.append(table("E4: Type I error of a one-sided $z$-test with $K$ equally spaced looks (mirror match, "
                        "$\\alpha=0.05$).", "tab:a_e4peek", ["Looks $K$", "Type I error", "MC s.e."],
                        [[str(int(r.K)), fmt(r.typeI), fmt(r.mc_se)] for r in t.itertuples()], "rrr"))
     t = csv("e4_peeking_sprt", "table_sprt_oc")
-    parts.append(table("E4: operating characteristic of the SPRT designed for 5\\,bb/100, vs.\\ the fixed-$n$ test "
+    parts.append(table("E4: operating characteristic of the SPRT designed for 5\\,bb/100 vs.\\ the fixed-$n$ test "
                        "at $n=" + fmt_int(t.fixed_n.iloc[0]).replace(",", "{,}") + "$.", "tab:a_e4oc",
-                       ["True win rate (bb/100)", "SPRT: P(winner)", "SPRT: mean hands", "Fixed $n$: P(winner)"],
+                       ["True win rate", "SPRT P(win)", "SPRT mean hands", "Fixed-$n$ P(win)"],
                        [[f"{r.mu_true_bb100:g}", fmt(r.sprt_reject), fmt_int(r.sprt_mean_hands), fmt(r.fixed_reject)]
-                        for r in t.itertuples()], "rrrr"))
+                        for r in t.itertuples()], "rrrr", wide=True))
 
     t = csv("e5_bayes_ppv", "table_ppv")
     parts.append(table("E5: by hands per player $n$: positive predictive value and sensitivity of the $z$-test, "
                        "empirical-Bayes estimates ($\\hat\\tau$ of the normal prior, break-even share $\\hat\\pi_0$ "
-                       "of the spike-and-slab prior) and calibration error (ECE) of $P(\\mu>0)$ under each prior.",
+                       "of the spike-and-slab prior) and calibration error (ECE) of $P(\\mu>0)$ under the normal (N), spike-and-slab (SS) "
+                       "and true (T) prior.",
                        "tab:a_e5",
-                       ["$n$", "PPV", "Sens.", "$\\hat\\tau$", "$\\hat\\pi_0$", "ECE normal", "ECE spike-slab",
-                        "ECE true prior"],
+                       ["$n$", "PPV", "Sens.", "$\\hat\\tau$", "$\\hat\\pi_0$", "ECE-N", "ECE-SS", "ECE-T"],
                        [[fmt_int(r.n), fmt(r.ppv, 2), fmt(r.sensitivity, 2), fmt(r.tau_eb_bb100, 2), fmt(r.pi0_ss, 2),
                          fmt(r.ece_normal_eb), fmt(r.ece_spike_slab_eb), fmt(r.ece_oracle)] for r in t.itertuples()],
-                       "rrrrrrrr"))
+                       "rrrrrrrr", wide=True))
 
     t = csv("e6_ruin", "table_ruin").sort_values("B_bb")
     parts.append(table("E6: probability of ruin by bankroll $B$: simulation vs.\\ $\\exp(-2\\mu B/\\sigma^2)$.",
@@ -88,8 +93,8 @@ def main():
     parts.append(table("E7: every method stack at a true 5\\,bb/100 ($\\alpha=0.05$, target power 0.80). "
                        "``Valid'' means Type I error and power within 2 Monte Carlo s.e.\\ of nominal.", "tab:a_e7",
                        ["Method stack", "Mean hands", "Type I", "Power", "Valid"],
-                       [[r.stack.replace(">", "$>$"), fmt_int(r.mean_hands), fmt(r.typeI), fmt(r.power),
-                         "yes" if str(r.valid) == "True" else "no"] for r in t.itertuples()], "lrrrc"))
+                       [[r.stack.replace(">", "$>$").replace("Fixed-n z-test, raw", "Fixed $n$, raw").replace("Fixed-n, ", "Fixed $n$, ").replace("Bayesian sequential, ", "Bayes, ").replace(" reducers", ""), fmt_int(r.mean_hands), fmt(r.typeI), fmt(r.power),
+                         "yes" if str(r.valid) == "True" else "no"] for r in t.itertuples()], "lrrrc", wide=True))
 
     t = csv("h1_human", "table_by_n")
     parts.append(table("H1 (simulated judgement environment): mean Brier score by hands shown.", "tab:a_h1",
