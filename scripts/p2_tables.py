@@ -66,8 +66,10 @@ def main():
                        "$\\alpha=0.05$).", "tab:a_e4peek", ["Looks $K$", "Type I error", "MC s.e."],
                        [[str(int(r.K)), fmt(r.typeI), fmt(r.mc_se)] for r in t.itertuples()], "rrr"))
     t = csv("e4_peeking_sprt", "table_sprt_oc")
+    r_oc = json.loads((RES / "e4_peeking_sprt" / "config.json").read_text())["R_oc"]
     parts.append(table("E4: operating characteristic of the SPRT designed for 5\\,bb/100 vs.\\ the fixed-$n$ test "
-                       "at $n=" + fmt_int(t.fixed_n.iloc[0]).replace(",", "{,}") + "$.", "tab:a_e4oc",
+                       "at $n=" + fmt_int(t.fixed_n.iloc[0]).replace(",", "{,}") + f"$; $R={r_oc}$ paths per row. "
+                       "The 0 and 5\\,bb/100 rows are the SPRT results quoted in the text.", "tab:a_e4oc",
                        ["True win rate", "SPRT P(win)", "SPRT mean hands", "Fixed-$n$ P(win)"],
                        [[f"{r.mu_true_bb100:g}", fmt(r.sprt_reject), fmt_int(r.sprt_mean_hands), fmt(r.fixed_reject)]
                         for r in t.itertuples()], "rrrr", wide=True))
@@ -76,12 +78,14 @@ def main():
     parts.append(table("E5: by hands per player $n$: positive predictive value and sensitivity of the $z$-test, "
                        "empirical-Bayes estimates ($\\hat\\tau$ of the normal prior, break-even share $\\hat\\pi_0$ "
                        "of the spike-and-slab prior) and calibration error (ECE) of $P(\\mu>0)$ under the normal (N), spike-and-slab (SS) "
-                       "and true (T) prior.",
+                       "and true (T) prior. SS$^*$: spike-and-slab with $\\pi_0$ fixed at its true value 0.40 and only the "
+                       "normal slab fitted (diagnostic).",
                        "tab:a_e5",
-                       ["$n$", "PPV", "Sens.", "$\\hat\\tau$", "$\\hat\\pi_0$", "ECE-N", "ECE-SS", "ECE-T"],
+                       ["$n$", "PPV", "Sens.", "$\\hat\\tau$", "$\\hat\\pi_0$", "ECE-N", "ECE-SS", "ECE-SS$^*$", "ECE-T"],
                        [[fmt_int(r.n), fmt(r.ppv, 2), fmt(r.sensitivity, 2), fmt(r.tau_eb_bb100, 2), fmt(r.pi0_ss, 2),
-                         fmt(r.ece_normal_eb), fmt(r.ece_spike_slab_eb), fmt(r.ece_oracle)] for r in t.itertuples()],
-                       "rrrrrrrr", wide=True))
+                         fmt(r.ece_normal_eb), fmt(r.ece_spike_slab_eb), fmt(r.ece_spike_slab_true_pi0), fmt(r.ece_oracle)]
+                        for r in t.itertuples()],
+                       "rrrrrrrrr", wide=True))
 
     t = csv("e6_ruin", "table_ruin").sort_values("B_bb")
     parts.append(table("E6: probability of ruin by bankroll $B$: simulation vs.\\ $\\exp(-2\\mu B/\\sigma^2)$.",
@@ -90,8 +94,11 @@ def main():
                         for r in t.itertuples()], "rrrr"))
 
     t = csv("e7_combined", "table_stacks")
-    parts.append(table("E7: every method stack at a true 5\\,bb/100 ($\\alpha=0.05$, target power 0.80). "
-                       "``Valid'' means Type I error and power within 2 Monte Carlo s.e.\\ of nominal.", "tab:a_e7",
+    r_e7 = json.loads((RES / "e7_combined" / "config.json").read_text())["R"]
+    parts.append(table(f"E7: every method stack at a true 5\\,bb/100 ($\\alpha=0.05$, target power 0.80; $R={r_e7}$ "
+                       "paths per row). ``Valid'' means the error rates are controlled: Type I error at most "
+                       "$\\alpha+2$ Monte Carlo s.e.\\ and power at least $0.80-2$ Monte Carlo s.e.; power above "
+                       "0.80 is allowed.", "tab:a_e7",
                        ["Method stack", "Mean hands", "Type I", "Power", "Valid"],
                        [[r.stack.replace(">", "$>$").replace("Fixed-n z-test, raw", "Fixed $n$, raw").replace("Fixed-n, ", "Fixed $n$, ").replace("Bayesian sequential, ", "Bayes, ").replace(" reducers", ""), fmt_int(r.mean_hands), fmt(r.typeI), fmt(r.power),
                          "yes" if str(r.valid) == "True" else "no"] for r in t.itertuples()], "lrrrc", wide=True))

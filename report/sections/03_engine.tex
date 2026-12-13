@@ -6,14 +6,14 @@ We wrote a heads-up no-limit hold'em simulator so that every player's true win r
 To keep the game small, the actions are fold, check/call, bet half the pot, bet the pot and all-in, with at most three bets or raises per street.
 
 \paragraph{Hand evaluator}
-Cards are integers 0--51. The evaluator, compiled with Numba, counts ranks, keeps one 13-bit rank mask per suit, and checks flushes and straights with bit windows (with a special case for the A-2-3-4-5 wheel).
+Cards are integers 0--51. The evaluator, compiled with Numba~\cite{lam2015numba}, counts ranks, keeps one 13-bit rank mask per suit, and checks flushes and straights with bit windows (with a special case for the A-2-3-4-5 wheel).
 It returns one integer whose top bits hold the hand category and whose lower bits hold the kickers in order, so comparing hands is comparing integers.
-We tested it three ways: (i) over all $\binom{52}{5} = 2{,}598{,}960$ five-card hands the count of each category matches the known counts exactly (check passed: \res{eval_5card_category_check_passed}); (ii) 28 hand-picked orderings and 3 split pots (wheels, three pairs in seven cards, counterfeited two pair, kickers); (iii) $10^5$ random seven-card showdowns compared with the \texttt{treys} library, with no disagreements.
+We tested it three ways: (i) over all $\binom{52}{5} = 2{,}598{,}960$ five-card hands the count of each category matches the known counts exactly (check passed: \res{eval_5card_category_check_passed}); (ii) 28 hand-picked orderings and 3 split pots (wheels, three pairs in seven cards, counterfeited two pair, kickers); (iii) $10^5$ random seven-card showdowns compared with the \texttt{treys} library~\cite{treys}, with no disagreements.
 
 \paragraph{Equity}
 Equity counts a tie as one half. We compute it exactly by enumerating the remaining board (990 run-outs on the flop, 44 on the turn) or by Monte Carlo sampling without replacement.
 On 300 random flop and turn spots, Monte Carlo with $n = \res{eq_mc_samples}$ samples (Problem~7) had a mean absolute error of \res{eq_mc_mean_abs_err_pp} pp and a maximum of \res{eq_mc_max_abs_err_pp} pp, and its 95\% interval covered the exact value in a fraction \res{eq_mc_coverage_95} of spots (Monte Carlo s.e.\ \res{eq_mc_coverage_mc_se}).
-Exact pre-flop enumeration over all 1,712,304 boards gives \res{eq_preflop_aa_kk} for AA vs KK, \res{eq_preflop_aks_qq} for AK suited vs QQ and \res{eq_preflop_72o_aa} for 72 offsuit vs AA.
+Exact pre-flop enumeration over all 1,712,304 boards gives \res{eq_preflop_aa_kk} for A$\clubsuit$A$\diamondsuit$ vs K$\heartsuit$K$\spadesuit$ (about 0.82 averaged over suit combinations; a suit-specific value differs slightly because of flush draws), \res{eq_preflop_aks_qq} for AK suited vs QQ and \res{eq_preflop_72o_aa} for 72 offsuit vs AA.
 
 \paragraph{Bots}
 Each bot has four parameters: \texttt{open\_pct} (play a hand pre-flop if it is in that top fraction of the 169 starting-hand classes, ranked by equity against a random hand), \texttt{aggr} (chance of betting or raising when the rule allows it), \texttt{bluff} (chance of betting with equity below 0.3) and \texttt{call\_margin} (equity above the pot odds needed to call).
@@ -39,8 +39,10 @@ Each hand records hero's profit, whether an all-in was called (with the pot, her
 Every chunk of hands has its own seed derived from the matchup's master seed, so any chunk can be regenerated.
 We simulated \res{gt_n_matchups} matchups and \res{gt_hands_total} hands in total: 2M hands for the mirror match and the two showcase heroes, and 500k for every other hero.
 The showcase heroes were chosen by a rule fixed before looking at the data: the hero whose win rate was closest to +10\bbh{} (a clear winner, \res{gt_mu_showcase_bb100}\bbh) and the one closest to +2.5\bbh{} (a marginal winner, \res{gt_mu_marginal_bb100}\bbh).
-\res{gt_n_winners} of the 16 heroes win in the long run.
-The mirror match has $\hat\mu = \res{gt_mirror_mu_bb100}$\bbh{} with a 95\% interval of $[\res{gt_mirror_ci_lo_bb100}, \res{gt_mirror_ci_hi_bb100}]$, which contains zero as it must.
+A pool's win rate is an estimate of the bot's long-run win rate, not the rate itself. Its standard error is \res{gt_se_showcase_bb100}\bbh{} at 2M hands and between \res{gt_se_500k_min_bb100} and \res{gt_se_500k_max_bb100}\bbh{} at 500k.
+By that yardstick \res{gt_n_winners_sig} heroes are winners and \res{gt_n_losers_sig} are losers at the 5\% level, and every winner's rate is at least \res{gt_min_abs_z_winners} standard errors above zero. The remaining hero (\texttt{o25\_a70\_b20\_c00}, $\res{gt_undetermined_mu_bb100}\pm\res{gt_undetermined_se_bb100}$\bbh) cannot be told apart from break-even.
+The mirror match has $\hat\mu = \res{gt_mirror_mu_bb100}$\bbh{} with a 95\% interval of $[\res{gt_mirror_ci_lo_bb100}, \res{gt_mirror_ci_hi_bb100}]$, which contains zero as it must. Its width shows how much uncertainty is left even after 2M hands.
+Section~\ref{sec:methods} explains why the experiments still have an exact truth.
 
 \paragraph{Performance}
 Table~\ref{tab:perf} shows the speed on one laptop (Apple M2 Pro, 10 cores). The game loop is plain Python; only the evaluator and equity kernels are compiled. Numba timings exclude the first (compile) call.

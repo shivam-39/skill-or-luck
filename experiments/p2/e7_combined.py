@@ -126,12 +126,16 @@ def main():
         f"threshold chosen on {cfg['R_cal']} separate null paths")
     tab = pd.DataFrame(rows)
 
-    # 'valid' = error rates within 2 MC-SE of nominal; best valid stack gives the headline number
+    # 'valid' = error control: Type I at most alpha + 2 MC-SE and power at least the target - 2 MC-SE
+    # (power above target is allowed). The best valid stack gives the headline number.
     valid = (tab.typeI <= a + 2 * tab.typeI_mc_se) & (tab.power >= power - 2 * tab.power_mc_se)
     tab["valid"] = valid
     n_raw = float(tab.loc[0, "mean_hands"])
     best_row = tab[valid].sort_values("mean_hands").iloc[0]
     n_best = float(best_row.mean_hands)
+    # power-matched comparison: raw fixed-n test sized for the power the best stack actually reached
+    best_power = min(float(best_row.power), 0.999)
+    n_raw_matched = float(n_required(mu1, sig["raw"], a, best_power))
 
     fig, ax = plotting.new_figure("half", height_ratio=0.95)
     y = np.arange(len(tab))[::-1]
@@ -151,6 +155,11 @@ def main():
 
     metrics = {"e7_n_raw_fixed": n_raw, "e7_n_best": n_best, "e7_speedup_x": n_raw / n_best,
                "e7_best_is_sprt_both": int(best_row["stack"] == "SPRT, both reducers"),
+               "e7_best_typeI": float(best_row.typeI), "e7_best_power": float(best_row.power),
+               "e7_n_raw_matched": n_raw_matched, "e7_speedup_matched_x": n_raw_matched / n_best,
+               "e7_typeI_mc_se": mc_se(a, R), "e7_R": R,
+               "e7_sprt_raw_typeI": float(tab.loc[3, "typeI"]), "e7_sprt_raw_power": float(tab.loc[3, "power"]),
+               "e7_sprt_both_typeI": float(tab.loc[4, "typeI"]), "e7_sprt_both_power": float(tab.loc[4, "power"]),
                "e7_n_fixed_both": float(tab.loc[2, "mean_hands"]), "e7_n_sprt_raw": float(tab.loc[3, "mean_hands"]),
                "e7_n_sprt_both": float(tab.loc[4, "mean_hands"]),
                "e7_n_bayes_seq": n_b, "e7_bayes_seq_typeI": t_b, "e7_bayes_seq_power": p_b,
@@ -158,7 +167,8 @@ def main():
                "e7_bayes_cal_typeI": t_c, "e7_bayes_cal_power": p_c,
                "e7_c_cv": c, "e7_sigma_raw_bb": sig["raw"], "e7_sigma_both_bb": sig["both"]}
     finding = (f"Raw fixed-n test needs {n_raw:,.0f} hands for 5 bb/100; the best valid stack "
-               f"({best_row['stack']}) needs {n_best:,.0f}: a {n_raw/n_best:.1f}x saving. Naive Bayesian stopping "
+               f"({best_row['stack']}, power {best_power:.3f}) needs {n_best:,.0f}: a {n_raw/n_best:.2f}x saving "
+               f"({n_raw_matched/n_best:.2f}x against a raw fixed-n test at the same power). Naive Bayesian stopping "
                f"(P>{cfg['eb_threshold']}) needs {n_b:,.0f} hands but has Type I {t_b:.2f}; calibrated to Type I "
                f"{t_c:.2f} (P>{h_cal}) it needs {n_c:,.0f} hands with power {p_c:.2f}.")
     save_result("p2", EXP, metrics, {**cfg, "win": win, "c": c, "c_source": c_source, "prior_tau_bb": tau,

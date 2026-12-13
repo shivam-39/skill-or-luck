@@ -2,12 +2,12 @@
 
 % --- P1: the app ---
 \subsection{The app}
-A Streamlit app has two pages. The \emph{dashboard} lets the reader set a true win rate, a standard deviation, a number of hands and a bankroll, and shows 20 simulated bankroll paths, the 95\% range of the observed win rate narrowing with the number of hands, the hands needed for 80\% power and the risk of ruin.
+A Streamlit~\cite{streamlit} app has two pages. The \emph{dashboard} lets the reader set a true win rate, a standard deviation, a number of hands and a bankroll, and shows 20 simulated bankroll paths, the 95\% range of the observed win rate narrowing with the number of hands, the hands needed for 80\% power and the risk of ruin.
 
 The \emph{Skill or Luck?} game asks participants to judge real simulated players. After an anonymous consent step, each of 10 rounds picks a random hero and a random sample size (1,000, 10,000 or 50,000 hands), takes a random run of consecutive hands from that hero's ground truth, and shows only the cumulative-profit curve.
 The participant states the probability that the player is a long-run winner. The answer screen then reveals the true win rate, the Bayesian posterior $P(\mu > 0 \mid \text{data})$ and both Brier scores.
-The posterior uses a normal prior fitted to the true win rates of the heroes in the game and the sample standard deviation of the hands shown, so it sees nothing the participant does not.
-The mirror bot and heroes with $|\mu| < 1$\bbh{} are excluded so that every round has a clear answer.
+The posterior uses the sample standard deviation of the hands shown and a normal prior whose mean and spread are those of the game heroes' pool win rates. The participant never sees that population, so the posterior has an advantage and serves as an informed benchmark rather than an equal competitor.
+The mirror bot and the one hero whose pool win rate is within 1\bbh{} of zero (and whose 95\% interval spans zero) are excluded. Each of the remaining \res{gt_n_game_heroes} heroes has a pool win rate at least \res{gt_min_abs_z_game} standard errors from zero, so the round's answer, whether $\mu>0$, is reliable even though $\mu$ itself is estimated.
 Each answer is stored as one row (participant token, round, sample size, observed and true win rate, the participant's probability and the posterior's).
 The numbers in Section~\ref{sec:h1} come from a simulated judgement environment, not a collected study; a local play still appends a row, but those rows are not the reported result.
 
@@ -15,8 +15,9 @@ The numbers in Section~\ref{sec:h1} come from a simulated judgement environment,
 \subsection{Simulated human-like judgement environment (H1)}
 \label{sec:h1}
 No human study was run. Instead, we pose the game's question to a simulated environment of human-like judges and score them with the same pipeline that would score real answers.
-Each of \res{h1_n_participants} judges plays 10 rounds (\res{h1_n_rounds} in total). In each round a player's true win rate is drawn from $N(0,\tau^2)$ with $\tau=\res{h1_env_tau_bb100}$\bbh, and the judge is shown $n\in\{1{,}000;\,10{,}000;\,50{,}000\}$ hands with per-hand $\sigma=\res{h1_env_sigma_bb}$\,bb.
-The judge sees the same evidence as the Bayesian posterior $P_{\text{post}}=P(\mu>0\mid\bar x)$ and reports
+The question is whether judges who exaggerate the evidence ($k>1$) score worse on the Brier score than the posterior; the null is no difference.
+Each of \res{h1_n_participants} judges plays 10 rounds (\res{h1_n_rounds} in total). In each round a player's true win rate is drawn from $N(0,\tau^2)$, and the judge is shown $n\in\{1{,}000;\,10{,}000;\,50{,}000\}$ hands with per-hand standard deviation $\sigma$. We set $\sigma=\res{h1_env_sigma_bb}$\,bb, the main showcase pool's value used in E1, E4 and E7, and $\tau=\res{h1_env_tau_bb100}$\bbh, the spread of E5's population of win rates, so the environment matches the rest of the paper.
+The Bayesian posterior $P_{\text{post}}=P(\mu>0\mid\bar x)$ uses this true $N(0,\tau^2)$ prior, so it is the best possible answer in this environment and not a fair stand-in for what a participant could compute. The judge sees the same evidence and reports
 \[
 p_{\text{judge}}=\operatorname{logit}^{-1}\!\big(k\,\operatorname{logit}P_{\text{post}}+\varepsilon\big),\qquad \varepsilon\sim N(0,s^2),
 \]
@@ -25,4 +26,4 @@ Judge and posterior are scored with the Brier score \citep{brier1950} against th
 
 The simulated judges score \res{h1_brier_human} against \res{h1_brier_posterior} for the posterior (difference 95\% CI $[\res{h1_diff_ci_lo},\,\res{h1_diff_ci_hi}]$, $p=\res{h1_pvalue}$), and their answers are far more extreme (mean $|p-0.5|$ of \res{h1_overconf_human} vs.\ \res{h1_overconf_posterior}).
 The gap is largest at 1{,}000 hands, where the evidence is weakest, and almost closes at 50{,}000 hands (Fig.~\ref{fig:h1}, bottom).
-Because $k$ and $s$ are inputs, this is not evidence about people. It shows two things: the pipeline separates an overconfident judge from the posterior in the expected direction, and a study of 12 judges with 10 rounds each cannot reliably detect even a $1.6\times$ exaggeration (the interval includes zero). A real study would need more judges or more rounds; the same script scores real answers from the game's \texttt{responses.csv} unchanged.
+None of this shows that the posterior beats human judgement. The judges are the optimal posterior with distortion added, so they lose on average by construction, and $k$ and $s$ are our own inputs. What the run does show is that the pipeline ranks an overconfident judge behind the posterior, and that 12 judges with 10 rounds each cannot reliably detect even a $1.6\times$ exaggeration, since the interval includes zero. A real study would need more judges or more rounds; the same script scores real answers from the game's \texttt{responses.csv} unchanged.

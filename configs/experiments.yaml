@@ -42,10 +42,10 @@ e4_peeking_sprt:
   batch_m: 1000
   mu1_bb100: 5
   max_batches: 1000
-  R_sprt: 1000
-  # SPRT designed for mu1 = 5 bb/100, run at other true win rates (operating characteristic)
+  # SPRT designed for mu1 = 5 bb/100, run at other true win rates (operating characteristic).
+  # The headline SPRT numbers are the mu = 0 and mu = mu1 rows of this run (one set of paths).
   oc_mu_bb100: [0, 2, 3.5, 5, 7.5, 10]
-  R_oc: 500
+  R_oc: 2000
 
 e5_bayes_ppv:
   n_players: 20000
@@ -74,12 +74,12 @@ e7_combined:
   mu_bb100: 5
   alpha: 0.05
   power: 0.8
-  R: 500
+  R: 2000
   eb_prior_m0_bb: 0.0
   eb_prior_tau_bb100: 3.0      # fallback if E5 has not been run
   eb_threshold: 0.95           # naive rule (shown for contrast)
   # calibrated rule: smallest threshold with Type I <= alpha on R_cal null paths, then evaluated on fresh paths
-  R_cal: 500
+  R_cal: 1000
 
 h1_human:
   responses_csv: data/human/responses.csv
@@ -90,8 +90,10 @@ h1_human:
     n_respondents: 12
     n_rounds: 10
     n_hands: [1000, 10000, 50000]
-    sigma_bb: 14.9          # per-hand sd of the environment
-    prior_m0_bb100: 0.0     # true win rates ~ N(m0, tau^2)
-    prior_tau_bb100: 3.45
+    # per-hand sd = the ground-truth 'win' pool's sigma (as in E1, E4, E7);
+    # true win rates ~ N(m0, tau^2) with tau = sd of E5's stated population of win rates
+    sigma_bb: win_pool
+    prior_m0_bb100: 0.0
+    prior_tau_bb100: e5_population
     slope: 1.6              # > 1 = overconfident (exaggerates the evidence)
     noise_sd: 1.0           # logit-scale judgement noise

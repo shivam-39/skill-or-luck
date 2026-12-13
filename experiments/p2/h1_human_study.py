@@ -11,8 +11,24 @@ from sol.common import plotting
 from sol.common.results import save_result
 from sol.common.rng import streams
 from sol.inference import human
+from sol.inference.estimators import ground_truth_table
 
 EXP = "h1_human"
+
+
+def env_params(sim):
+    """Resolve the environment's sigma (bb/hand) and tau (bb/100) from the ground truth and E5's population."""
+    sigma = sim["sigma_bb"]
+    if sigma == "win_pool":
+        gt = ground_truth_table().set_index("matchup_id")
+        sigma = float(gt.loc[load_cfg("matchups")["ground_truth"]["win"], "sigma_bb"])
+    tau = sim["prior_tau_bb100"]
+    if tau == "e5_population":
+        e5 = load_cfg("e5_bayes_ppv")
+        mus, w = np.array(e5["pop_mus_bb100"], float), np.array(e5["pop_weights"], float)
+        w = w / w.sum()
+        tau = float(np.sqrt(np.sum(w * (mus - np.sum(w * mus)) ** 2)))
+    return float(sigma), float(tau)
 
 
 def main():
@@ -24,8 +40,9 @@ def main():
         if path.exists() and path.stat().st_size > 0:
             print(f"note: {path} exists but --source synthetic uses the simulated judges")
         sim = cfg["sim"]
-        df = human.simulate_judges(rng_fake, sim["n_respondents"], sim["n_rounds"], sim["sigma_bb"],
-                                   sim["prior_m0_bb100"] / 100, sim["prior_tau_bb100"] / 100,
+        sigma_env, tau_env = env_params(sim)
+        df = human.simulate_judges(rng_fake, sim["n_respondents"], sim["n_rounds"], sigma_env,
+                                   sim["prior_m0_bb100"] / 100, tau_env / 100,
                                    sim["n_hands"], sim["slope"], sim["noise_sd"])
         df["true_label"] = df["true_label"].astype(int)
         df["brier_human"] = (df.human_prob - df.true_label) ** 2
@@ -66,7 +83,7 @@ def main():
                "h1_overconf_human": oc["human"], "h1_overconf_posterior": oc["posterior"]}
     if args.source == "synthetic":
         metrics.update({"h1_judge_slope": float(sim["slope"]), "h1_judge_noise_sd": float(sim["noise_sd"]),
-                        "h1_env_sigma_bb": float(sim["sigma_bb"]), "h1_env_tau_bb100": float(sim["prior_tau_bb100"])})
+                        "h1_env_sigma_bb": sigma_env, "h1_env_tau_bb100": tau_env})
     finding = (f"{metrics['h1_n_participants']} simulated judges: Brier judge {metrics['h1_brier_human']:.3f} vs "
                f"posterior {metrics['h1_brier_posterior']:.3f}; Wilcoxon p={test['pvalue']:.3g}, mean difference "
                f"{test['mean_diff']:.3f} [{test['ci_lo']:.3f}, {test['ci_hi']:.3f}]. Simulated judgement environment, "

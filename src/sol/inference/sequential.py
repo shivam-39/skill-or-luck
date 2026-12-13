@@ -153,7 +153,7 @@ def sprt_operating_characteristic(pool, mus_true, rng, *, m, mu1, alpha, beta, m
     """SPRT designed for mu1, run when the true win rate is each value in mus_true.
 
     Also reports the fixed-n z-test designed for mu1 (n = n_required(mu1)) at the same true mu,
-    by its theoretical power. Returns a list of dict rows.
+    by its theoretical power. Returns a list of dict rows; 'stop_hands' holds each path's hands used.
     """
     from sol.inference.bootstrap import draw_seeds
     from sol.inference.power import n_required, power_theory
@@ -168,7 +168,8 @@ def sprt_operating_characteristic(pool, mus_true, rng, *, m, mu1, alpha, beta, m
         rows.append({"mu_true_bb100": mu * 100, "sprt_reject": float((d == 1).mean()),
                      "sprt_accept_h0": float((d == 0).mean()), "sprt_cap": float((d == -1).mean()),
                      "sprt_mean_hands": float(nb.mean() * m), "fixed_n": n_fixed,
-                     "fixed_reject": float(power_theory(mu, sigma, n_fixed, alpha)) if mu != 0 else alpha})
+                     "fixed_reject": float(power_theory(mu, sigma, n_fixed, alpha)) if mu != 0 else alpha,
+                     "stop_hands": nb * m})
     return rows
 
 

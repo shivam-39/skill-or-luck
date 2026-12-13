@@ -6,7 +6,10 @@ Showcase rule, fixed before looking at data: among heroes at 500k,
   marginal = mu in (0, 5)  bb/100, closest to 2.5
 Writes data/ground_truth/<matchup>/chunk_*.parquet, ground_truth.csv, VERSION.txt,
 data/sample/hands_sample.parquet, data/sample/game_pool.parquet and results/p1/ground_truth.
+--from-existing skips simulation and summarizes the chunks already in data/ground_truth
+(VERSION.txt is left untouched).
 """
+import argparse
 import datetime
 import shutil
 import subprocess
@@ -47,6 +50,10 @@ def pick(gt, lo, hi, target, closed_lo=True):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--from-existing", action="store_true",
+                    help="summarize the chunks already in data/ground_truth instead of simulating")
+    args = ap.parse_args()
     base = yaml.safe_load((ROOT / "configs/seeds.yaml").read_text())["p1"]["ground_truth"]
     zoo = load_zoo()
     ref = zoo["ref"]
@@ -54,24 +61,30 @@ def main():
     plan = {f"{h}_vs_ref": {"hero": h, "seed": base * 1000 + i,
                              "n": N_BIG if h == "mirror" else N_ZOO} for i, h in enumerate(heroes)}
 
-    for mid in plan:  # start clean so stale chunks never mix in
-        shutil.rmtree(GT_DIR / mid, ignore_errors=True)
+    if args.from_existing:
+        version = dict(line.split(": ", 1) for line in (GT_DIR / "VERSION.txt").read_text().splitlines())
+        clear, marginal = version["showcase_clear"], version["showcase_marginal"]
+        for mid in (clear, marginal):
+            plan[mid]["n"] = N_BIG
+    else:
+        for mid in plan:  # start clean so stale chunks never mix in
+            shutil.rmtree(GT_DIR / mid, ignore_errors=True)
 
-    jobs = [j for mid, p in plan.items()
-            for j in chunk_jobs(zoo[p["hero"]], ref, mid, p["n"], p["seed"], CHUNK)]
-    print(f"phase 1: {len(jobs)} chunks"); run_jobs(jobs)
+        jobs = [j for mid, p in plan.items()
+                for j in chunk_jobs(zoo[p["hero"]], ref, mid, p["n"], p["seed"], CHUNK)]
+        print(f"phase 1: {len(jobs)} chunks"); run_jobs(jobs)
 
-    pilot = pd.DataFrame([{"matchup_id": m, **matchup_stats(m)} for m in plan if m != "mirror_vs_ref"])
-    clear = pick(pilot, 5, 15, 10)
-    marginal = pick(pilot, 0, 5, 2.5, closed_lo=False)
-    print(f"showcase clear={clear} marginal={marginal}")
+        pilot = pd.DataFrame([{"matchup_id": m, **matchup_stats(m)} for m in plan if m != "mirror_vs_ref"])
+        clear = pick(pilot, 5, 15, 10)
+        marginal = pick(pilot, 0, 5, 2.5, closed_lo=False)
+        print(f"showcase clear={clear} marginal={marginal}")
 
-    jobs = []
-    for mid in (clear, marginal):
-        p = plan[mid]
-        p["n"] = N_BIG
-        jobs += chunk_jobs(zoo[p["hero"]], ref, mid, N_BIG, p["seed"], CHUNK, first_chunk=N_ZOO // CHUNK)
-    print(f"phase 2: {len(jobs)} chunks"); run_jobs(jobs)
+        jobs = []
+        for mid in (clear, marginal):
+            p = plan[mid]
+            p["n"] = N_BIG
+            jobs += chunk_jobs(zoo[p["hero"]], ref, mid, N_BIG, p["seed"], CHUNK, first_chunk=N_ZOO // CHUNK)
+        print(f"phase 2: {len(jobs)} chunks"); run_jobs(jobs)
 
     gt = pd.DataFrame([{"matchup_id": m, "hero_bot": p["hero"], "villain_bot": "ref",
                         "master_seed": p["seed"], **matchup_stats(m)} for m, p in plan.items()])[GT_COLUMNS]
@@ -92,12 +105,13 @@ def main():
     pool["profit_bb"] = pool.profit_bb.astype("float32")
     pool.to_parquet(ROOT / "data/sample/game_pool.parquet", index=False)
 
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
-                            text=True, cwd=ROOT).stdout.strip()
-    (GT_DIR / "VERSION.txt").write_text(
-        f"version: {VERSION}\ndate: {datetime.date.today()}\ngit_commit: {commit}\n"
-        f"total_hands: {int(gt.n_hands.sum())}\nmatchups: {len(gt)}\n"
-        f"showcase_clear: {clear}\nshowcase_marginal: {marginal}\nmirror: mirror_vs_ref\n")
+    if not args.from_existing:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
+                                text=True, cwd=ROOT).stdout.strip()
+        (GT_DIR / "VERSION.txt").write_text(
+            f"version: {VERSION}\ndate: {datetime.date.today()}\ngit_commit: {commit}\n"
+            f"total_hands: {int(gt.n_hands.sum())}\nmatchups: {len(gt)}\n"
+            f"showcase_clear: {clear}\nshowcase_marginal: {marginal}\nmirror: mirror_vs_ref\n")
 
     # figure: heavy tails of per-hand profit
     x = show.profit_bb.values
@@ -114,6 +128,10 @@ def main():
     fig.tight_layout()
 
     s = gt.set_index("matchup_id").loc[clear]
+    heroes_gt = gt[gt.matchup_id != "mirror_vs_ref"]
+    z = heroes_gt.mu_bb100 / heroes_gt.se_mu_bb100
+    small = heroes_gt[heroes_gt.n_hands == N_ZOO]
+    in_game = heroes_gt.matchup_id.isin(set(eligible))
     metrics = {
         "gt_n_matchups": len(gt),
         "gt_hands_total": int(gt.n_hands.sum()),
@@ -128,7 +146,21 @@ def main():
         "gt_allin_frac_showcase": float(s.allin_frac),
         "gt_allin_adj_pvalue": float(adj_p),
         "gt_n_winners": int((gt[gt.matchup_id != "mirror_vs_ref"].mu_bb100 > 0).sum()),
+        # pool win rates are estimates of each bot's long-run rate; their sampling error:
+        "gt_se_showcase_bb100": float(s.se_mu_bb100),
+        "gt_se_500k_min_bb100": float(small.se_mu_bb100.min()),
+        "gt_se_500k_max_bb100": float(small.se_mu_bb100.max()),
+        "gt_n_winners_sig": int((z > 1.96).sum()),
+        "gt_n_losers_sig": int((z < -1.96).sum()),
+        "gt_n_undetermined": int((z.abs() <= 1.96).sum()),
+        "gt_min_abs_z_winners": float(z[z > 0].min()) if (z > 1.96).any() else float("nan"),
+        "gt_min_abs_z_game": float(z[in_game].abs().min()),
+        "gt_n_game_heroes": int(in_game.sum()),
     }
+    undetermined = heroes_gt[z.abs() <= 1.96]
+    if len(undetermined) == 1:
+        metrics["gt_undetermined_mu_bb100"] = float(undetermined.mu_bb100.iloc[0])
+        metrics["gt_undetermined_se_bb100"] = float(undetermined.se_mu_bb100.iloc[0])
     print(metrics)
     save_result(
         "p1", "ground_truth", metrics,

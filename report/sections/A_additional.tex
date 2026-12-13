@@ -4,3 +4,9 @@
 The tables below give the full results behind Figs.~\ref{fig:e1}--\ref{fig:h1}. They are generated from the same result files as the main text (\texttt{scripts/p2\_tables.py}). All experiments except H1 use the ground-truth hands; H1 uses the simulated judgement environment of Section~\ref{sec:h1}.
 
 \IfFileExists{generated/tables_p2.tex}{\input{generated/tables_p2.tex}}{\textbf{Run \texttt{scripts/p2\_tables.py} to generate these tables.}}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.46\columnwidth]{figures/fig_e4_stops.pdf}\hfill
+\includegraphics[width=0.5\columnwidth]{figures/fig_e4_oc.pdf}
+\caption{E4, remaining panels. Left: SPRT hands to decision (log$_{10}$) at a true 5 bb/100, for the raw and all-in-adjusted profits. Right: probability of declaring a winner when the SPRT (designed for 5 bb/100) and the fixed-$n$ test face other true win rates; dotted: SPRT mean hands. $R=\res{e4_sprt_R}$ paths per win rate, batches of 1000 hands, win pool ($\sigma=\res{e4_sprt_sigma_bb}$ bb per hand).}\label{fig:e4app}
+\end{figure}

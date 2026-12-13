@@ -3,7 +3,7 @@
 
 \subsection{What poker results look like}
 Fig.~\ref{fig:gt} shows per-hand profit for the main showcase hero. The standard deviation is \res{gt_sigma_bb_showcase}\,bb per hand and the excess kurtosis is \res{gt_kurtosis_showcase}: most hands win or lose a blind or two, while rare large pots carry most of the variance. A normal curve with the same mean and standard deviation badly misses the tails.
-An all-in is called in only a fraction \res{gt_allin_frac_showcase} of the hands, because the bots raise at most three times per street with pot-sized bets.
+Only \res{gt_allin_frac_showcase} of hands end in a called all-in: the bots raise at most three times per street and size bets at the pot.
 
 \begin{figure}[t]
   \centering
@@ -13,15 +13,16 @@ An all-in is called in only a fraction \res{gt_allin_frac_showcase} of the hands
 \end{figure}
 
 \subsection{E3: how much variance reduction saves (RQ3)}
+E3 is reported before E1 because it introduces the variance-reduced estimators that E7 stacks with the other methods.
 On the main showcase matchup ($\mu = \res{gt_mu_showcase_bb100}$\bbh), the all-in adjustment lowers $\sigma$ from \res{e3_sigma_raw_bb} to \res{e3_sigma_allin_bb}\,bb per hand, a variance reduction of \res{e3_var_red_allin_pct}\%.
 The control variate alone lowers it to \res{e3_sigma_cv_bb}\,bb (\res{e3_var_red_cv_pct}\%), and both together to \res{e3_sigma_both_bb}\,bb (\res{e3_var_red_both_pct}\%).
 The hands needed for 80\% power fall from \res{e3_n_raw} to \res{e3_n_both}, a saving of \res{e3_n_saving_both_pct}\%.
 Across all \res{e3_n_matchups} winning heroes the combined reduction lies between \res{e3_var_red_both_pct_min}\% and \res{e3_var_red_both_pct_max}\% (Fig.~\ref{fig:e3}).
 
 None of the estimators is biased: paired tests of each estimator against the raw profit give $p = \res{e3_unbiased_pvalue}$ (all-in), \res{e3_pvalue_cv} (control variate) and \res{e3_pvalue_both} (both).
-The sample-size formula also holds on these heavy-tailed data: drawing 500 samples of the formula's $n$ from held-out hands, a one-sided test rejected in a fraction \res{e3_power_raw} of samples for the raw estimator and \res{e3_power_both} for the combined one, against a target of 0.80 (Monte Carlo s.e.\ \res{e3_power_mc_se}).
+The sample-size formula also holds on these heavy-tailed data: drawing 500 samples of the formula's $n$ from held-out hands, a one-sided test rejected in \res{e3_power_raw} of samples for the raw estimator and \res{e3_power_both} for the combined one (target 0.80; Monte Carlo s.e.\ \res{e3_power_mc_se}).
 
-The savings are small, and the reasons are clear. The all-in adjustment only changes the \res{e3_allin_frac} fraction of hands that are all-in. The control variate removes the squared correlation between profit and pre-flop equity, and that correlation is only \res{e3_corr_profit_equity}: the bots fold most weak hands before the flop and most pots stay small, so the pre-flop card matchup rarely decides much money. Players who go all-in more often, as in real deep-stacked play, would gain more; AIVAT-style methods that also correct decisions after the flop~\cite{burch2018aivat} are the natural next step.
+The savings are small for two reasons. The all-in adjustment only touches hands that reach an all-in, which is \res{e3_allin_frac} of the held-out hands (\res{gt_allin_frac_showcase} of the full pool; the difference is the 100k pilot hands). The control variate removes $\rho^2$ of the variance, where $\rho$ is the correlation between profit and pre-flop equity; $\rho$ is only \res{e3_corr_profit_equity} here, which gives the \res{e3_var_red_cv_pct}\% reduction above. The bots fold most weak hands before the flop and most pots stay small, so the starting cards rarely decide much money. Players who go all-in more often, as in deep-stacked play, would gain more, and AIVAT-style methods that also correct post-flop decisions~\cite{burch2018aivat} would be the next thing to try.
 
 \begin{figure}[t]
   \centering

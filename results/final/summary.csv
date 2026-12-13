@@ -68,6 +68,9 @@ e4_peeking_sprt,p2,e4_oc_fixed_power_mu2,0.2577609558672773,c3eb932
 e4_peeking_sprt,p2,e4_oc_sprt_hands_mu2,145154.0,c3eb932
 e4_peeking_sprt,p2,e4_oc_sprt_power_mu10,0.99,c3eb932
 e4_peeking_sprt,p2,e4_oc_sprt_hands_mu10,62574.0,c3eb932
+e4_peeking_sprt,p2,e4_sprt_raw_mean_hands,135502.0,c3eb932
+e4_peeking_sprt,p2,e4_sprt_n_fixed,201203.73691971911,c3eb932
+e4_peeking_sprt,p2,e4_sprt_cap_frac_alt,0.0,c3eb932
 e5_bayes_ppv,p2,e5_ppv_n10k,0.5325732899022801,52b7544
 e5_bayes_ppv,p2,e5_ppv_n100k,0.7869767441860465,52b7544
 e5_bayes_ppv,p2,e5_tau_true_bb100,3.059411708155671,52b7544

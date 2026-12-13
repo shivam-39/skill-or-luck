@@ -61,22 +61,32 @@ def _spike_slab_parts(xbar, se, pi0, m1, tau1):
     return log_spike, log_slab
 
 
-def spike_slab_fit(xbar, se):
-    """Empirical-Bayes fit of (pi0, m1, tau1) by maximum marginal likelihood. Units of xbar."""
+def spike_slab_fit(xbar, se, pi0=None):
+    """Empirical-Bayes fit of (pi0, m1, tau1) by maximum marginal likelihood. Units of xbar.
+
+    If pi0 is given it is held fixed and only the slab (m1, tau1) is fitted.
+    """
     from scipy.optimize import minimize
 
     xbar = np.asarray(xbar, float)
     se = np.broadcast_to(np.asarray(se, float), xbar.shape)
     sd0 = float(np.std(xbar))
+    slab0 = [float(np.mean(xbar)), np.log(max(sd0, 1e-6))]
+    opts = {"maxiter": 4000, "xatol": 1e-8, "fatol": 1e-8}
+
+    if pi0 is not None:
+        def nll_slab(th):
+            return -np.sum(np.logaddexp(*_spike_slab_parts(xbar, se, pi0, th[0], np.exp(th[1]))))
+        th = minimize(nll_slab, x0=slab0, method="Nelder-Mead", options=opts).x
+        return {"pi0": float(pi0), "m1": float(th[0]), "tau1": float(np.exp(th[1]))}
 
     def nll(th):
-        pi0 = 1 / (1 + np.exp(-th[0]))
-        return -np.sum(np.logaddexp(*_spike_slab_parts(xbar, se, pi0, th[1], np.exp(th[2]))))
+        p = 1 / (1 + np.exp(-th[0]))
+        return -np.sum(np.logaddexp(*_spike_slab_parts(xbar, se, p, th[1], np.exp(th[2]))))
 
     best = None
     for p0 in (-1.0, 0.0, 1.0):
-        r = minimize(nll, x0=[p0, float(np.mean(xbar)), np.log(max(sd0, 1e-6))], method="Nelder-Mead",
-                     options={"maxiter": 4000, "xatol": 1e-8, "fatol": 1e-8})
+        r = minimize(nll, x0=[p0] + slab0, method="Nelder-Mead", options=opts)
         if best is None or r.fun < best.fun:
             best = r
     th = best.x

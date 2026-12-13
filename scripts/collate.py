@@ -26,6 +26,8 @@ for exp_id, spec in manifest.items():
             continue
         v = m[k]
         txt = f"{v:,.0f}" if isinstance(v, (int, float)) and abs(v) >= 1000 else f"{v:.3g}"
+        if isinstance(v, float) and abs(v) < 1e-6:
+            txt = "0"
         macros.append(f"\\expandafter\\def\\csname res@{k}\\endcsname{{{txt}}}")
         rows.append({"exp": exp_id, "owner": spec["owner"], "key": k, "value": v,
                      "commit": cfg.get("git_commit")})

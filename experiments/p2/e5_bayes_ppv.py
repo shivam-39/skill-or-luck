@@ -83,8 +83,10 @@ def main():
 
         m0_eb, tau_eb = eb_prior(xbar, sd, n)
         ss = spike_slab_fit(xbar, se)
+        ss_fix = spike_slab_fit(xbar, se, pi0=pi0_true)   # diagnostic: true pi0, fitted normal slab
         probs = {"normal_eb": posterior_prob_positive(xbar, n, sd, m0_eb, max(tau_eb, 1e-9)),
                  "spike_slab_eb": spike_slab_prob_positive(xbar, se, ss["pi0"], ss["m1"], ss["tau1"]),
+                 "spike_slab_true_pi0": spike_slab_prob_positive(xbar, se, pi0_true, ss_fix["m1"], ss_fix["tau1"]),
                  "oracle": discrete_prob_positive(xbar, se, mus, w)}
         ece = {k: expected_calibration_error(p, true_win) for k, p in probs.items()}
         brier = {k: float(np.mean((p - true_win) ** 2)) for k, p in probs.items()}
@@ -96,6 +98,8 @@ def main():
                      **{f"ece_{k}": v for k, v in ece.items()}, **{f"brier_{k}": v for k, v in brier.items()}})
         if n == cfg["calib_n"]:
             for k, p in probs.items():
+                if k == "spike_slab_true_pi0":
+                    continue
                 cal_rows += [{"prior": k, **r} for r in reliability(p, true_win)]
     tab = pd.DataFrame(rows)
     cal = pd.DataFrame(cal_rows)
@@ -135,7 +139,19 @@ def main():
                "e5_ece_normal": at(cn, "ece_normal_eb"), "e5_ece_spike": at(cn, "ece_spike_slab_eb"),
                "e5_ece_oracle": at(cn, "ece_oracle"),
                "e5_brier_normal": at(cn, "brier_normal_eb"), "e5_brier_spike": at(cn, "brier_spike_slab_eb"),
-               "e5_brier_oracle": at(cn, "brier_oracle")}
+               "e5_brier_oracle": at(cn, "brier_oracle"),
+               # spike-and-slab across the whole n grid (not just n = calib_n)
+               "e5_ece_spike_min": float(tab.ece_spike_slab_eb.min()),
+               "e5_ece_spike_max": float(tab.ece_spike_slab_eb.max()),
+               "e5_ece_spike_n1k": at(1000, "ece_spike_slab_eb"), "e5_ece_normal_n1k": at(1000, "ece_normal_eb"),
+               "e5_ece_spike_large_min": float(tab[tab.n >= cn].ece_spike_slab_eb.min()),
+               "e5_ece_spike_large_max": float(tab[tab.n >= cn].ece_spike_slab_eb.max()),
+               "e5_ece_normal_min": float(tab.ece_normal_eb.min()), "e5_ece_normal_max": float(tab.ece_normal_eb.max()),
+               "e5_pi0_eb_min": float(tab.pi0_ss.min()), "e5_pi0_eb_max": float(tab.pi0_ss.max()),
+               "e5_pi0_eb_n1k": at(1000, "pi0_ss"), "e5_pi0_eb_n3k": at(3000, "pi0_ss"),
+               "e5_ece_spike_truepi0": at(cn, "ece_spike_slab_true_pi0"),
+               "e5_ece_spike_truepi0_large_min": float(tab[tab.n >= cn].ece_spike_slab_true_pi0.min()),
+               "e5_ece_spike_truepi0_large_max": float(tab[tab.n >= cn].ece_spike_slab_true_pi0.max())}
     finding = (f"{metrics['e5_ppv_n10k']:.2f} of apparent winners at n=10k truly win ({metrics['e5_ppv_n100k']:.2f} at "
                f"100k; base rate {metrics['e5_base_rate_winner']:.2f}). At n={cn:,} calibration error: normal EB prior "
                f"{metrics['e5_ece_normal']:.3f}, spike-and-slab EB {metrics['e5_ece_spike']:.3f}, true prior "
