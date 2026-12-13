@@ -1,0 +1,7 @@
+% owner: P2
+\paragraph{Problem 5.} \emph{Normal--Normal posterior by hand.}\\
+Take prior $\mu\sim N(0,\tau^2)$ with $\tau=0.03$ bb/hand, $\sigma=10$, $n=10{,}000$, $\bar x=0.05$ bb/hand.
+Precisions: prior $1/\tau^2=1111$, data $n/\sigma^2=100$; total $1211$.
+Posterior mean $=\dfrac{n\bar x/\sigma^2}{1211}=\dfrac{5}{1211}=0.0041$ bb/hand ($0.41$ bb/100); sd $=1/\sqrt{1211}=0.0287$.
+So $P(\mu>0\mid\text{data})=\Phi(0.0041/0.0287)=\Phi(0.144)\approx0.557$.
+The prior shrinks an apparently strong $5$ bb/100 result to $0.4$ bb/100.

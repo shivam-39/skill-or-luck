@@ -1,0 +1,6 @@
+% owner: P2
+\paragraph{Problem 6.} \emph{Ruin probability for a random walk with drift.}\\
+Approximate the bankroll by $W_t=B+\mu t+\sigma B_t$ (Brownian motion with drift $\mu>0$).
+$M_t=\exp(-2\mu W_t/\sigma^2)$ is a martingale: $d M_t=-\tfrac{2\mu}{\sigma}M_t\,dB_t$.
+Stop at $T=$ first time $W_T=0$ (ruin) or $W_T=b\to\infty$. Optional stopping: $e^{-2\mu B/\sigma^2}=P(\text{ruin})\cdot1+P(\text{no ruin})\,e^{-2\mu b/\sigma^2}$.
+Letting $b\to\infty$: $P(\text{ruin})=e^{-2\mu B/\sigma^2}$. Check: $\mu=0.05,\sigma=10,B=1000\Rightarrow e^{-1}\approx0.37$.

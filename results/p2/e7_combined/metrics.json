@@ -1,0 +1,19 @@
+{
+  "e7_n_raw_fixed": 200913.47314082444,
+  "e7_n_best": 131224.0,
+  "e7_speedup_x": 1.5310726173628637,
+  "e7_best_is_sprt_both": 1,
+  "e7_n_fixed_both": 192830.23382190318,
+  "e7_n_sprt_raw": 141116.0,
+  "e7_n_sprt_both": 131224.0,
+  "e7_n_bayes_seq": 134772.0,
+  "e7_bayes_seq_typeI": 0.18,
+  "e7_bayes_seq_power": 0.998,
+  "e7_bayes_cal_threshold": 0.99,
+  "e7_n_bayes_cal": 240392.0,
+  "e7_bayes_cal_typeI": 0.042,
+  "e7_bayes_cal_power": 1.0,
+  "e7_c_cv": 4.666780973773133,
+  "e7_sigma_raw_bb": 9.013437721313059,
+  "e7_sigma_both_bb": 8.830260089199163
+}

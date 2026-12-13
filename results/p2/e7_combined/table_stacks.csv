@@ -1,0 +1,8 @@
+stack,kind,mean_hands,typeI,typeI_mc_se,power,power_mc_se,note,valid
+"Fixed-n z-test, raw",fixed,200913.47314082444,0.066,0.011103512957618413,0.796,0.018021320706318945,,True
+"Fixed-n, all-in adjusted",fixed,194293.1013212857,0.048,0.009559916317625379,0.788,0.018278730809331373,,True
+"Fixed-n, both reducers",fixed,192830.23382190318,0.052,0.00992935043192655,0.808,0.017614539448989292,,True
+"SPRT, raw",sprt,141116.0,0.056,0.010282412168358162,0.828,0.0168769665520792,cap hit 0.0%,True
+"SPRT, both reducers",sprt,131224.0,0.058,0.010453324829928513,0.866,0.015234434679370286,cap hit 0.0%,True
+"Bayesian sequential, P>0.95",bayes,134772.0,0.18,0.017181385275931625,0.998,0.001997998998998749,prior tau 3.04 bb/100 (E5 empirical Bayes); naive threshold,False
+"Bayesian sequential, calibrated P>0.99",bayes,240392.0,0.042,0.008970618707759236,1.0,0.0,threshold chosen on 500 separate null paths,True

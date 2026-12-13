@@ -1,0 +1,1 @@
+Coverage of nominal 95% intervals vs n (log scale). CLT/t: R=2000, bootstraps: R=400, B=499; bars = +/-2 MC-SE, band = 95% +/- 2 MC-SE at R=2000. Per-hand profit in bb; skew 1.01.

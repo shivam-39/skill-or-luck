@@ -1,0 +1,1 @@
+Power of the one-sided z-test vs hands n (log scale). Dots: simulation, R=1000 samples per point, bars = +/-2 MC-SE; lines: Phi(mu sqrt(n)/sigma - z_alpha), sigma=9.02 bb per hand; win rates in bb/100.

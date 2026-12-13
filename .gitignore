@@ -1,9 +1,5 @@
 # --- Project data (large; shared via drive, not git) ---
-data/synthetic/*
-!data/synthetic/.gitkeep
-data/ground_truth/*
-!data/ground_truth/.gitkeep
-!data/ground_truth/ground_truth.csv
+data/
 
 # --- Python ---
 __pycache__/

@@ -1,0 +1,6 @@
+% owner: P2
+\paragraph{Problem 1.} \emph{Derive $n=\big((z_\alpha+z_\beta)\sigma/\mu\big)^2$ for the one-sided test of $\mu>0$.}\\
+Let $\bar X\sim N(\mu,\sigma^2/n)$ (CLT). Reject $H_0:\mu=0$ if $\bar X>z_\alpha\sigma/\sqrt n$, which has size $\alpha$.
+Power at the true $\mu$: $P(\bar X>z_\alpha\sigma/\sqrt n)=\Phi\!\big(\mu\sqrt n/\sigma-z_\alpha\big)$.
+Setting this to $1-\beta$ gives $\mu\sqrt n/\sigma-z_\alpha=z_\beta$ since $\Phi(z_\beta)=1-\beta$.
+Solving, $\sqrt n=(z_\alpha+z_\beta)\sigma/\mu$, so $n=\big((z_\alpha+z_\beta)\sigma/\mu\big)^2$.

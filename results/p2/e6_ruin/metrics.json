@@ -1,0 +1,9 @@
+{
+  "e6_ruin_sim_B1000": 0.1295,
+  "e6_ruin_formula_B1000": 0.13215512095780813,
+  "e6_bankroll_5pct_bb": 1480.266590354486,
+  "e6_sim_ruin_at_5pct_bankroll": 0.0415,
+  "e6_horizon_capped_max_frac": 0.0,
+  "e6_mu_bb100": 8.232675,
+  "e6_sigma_bb": 9.01994631973773
+}

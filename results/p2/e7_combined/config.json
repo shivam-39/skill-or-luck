@@ -1,0 +1,25 @@
+{
+  "mu_bb100": 5,
+  "alpha": 0.05,
+  "power": 0.8,
+  "R": 500,
+  "eb_prior_m0_bb": 0.0,
+  "eb_prior_tau_bb100": 3.0,
+  "eb_threshold": 0.95,
+  "R_cal": 500,
+  "win": "o25_a70_b05_c07_vs_ref",
+  "c": 4.666780973773133,
+  "c_source": "P1 E3 metrics e3_c_cv",
+  "prior_tau_bb": 0.030427194661707683,
+  "prior_tau_source": "E5 empirical Bayes",
+  "pilot_hands_dropped": 100000,
+  "sigma_bb": {
+    "raw": 9.013437721313059,
+    "allin": 8.863691293761939,
+    "both": 8.830260089199163
+  },
+  "sigma_source": "P1 E3 metrics",
+  "git_commit": "52b7544",
+  "timestamp": "2026-12-12T14:55:38",
+  "data_source": "ground_truth"
+}

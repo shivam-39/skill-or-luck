@@ -1,0 +1,61 @@
+{
+  "n_players": 20000,
+  "n_grid": [
+    1000,
+    3000,
+    10000,
+    30000,
+    100000,
+    300000
+  ],
+  "alpha": 0.05,
+  "calib_n": 10000,
+  "pop_mus_bb100": [
+    -10,
+    -5,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    5,
+    10
+  ],
+  "pop_weights": [
+    0.03,
+    0.05,
+    0.07,
+    0.15,
+    0.4,
+    0.15,
+    0.07,
+    0.05,
+    0.03
+  ],
+  "pop_pool_n": 400000,
+  "shapes": [
+    "mirror_vs_ref",
+    "o25_a30_b05_c00_vs_ref",
+    "o25_a30_b05_c07_vs_ref",
+    "o25_a30_b20_c00_vs_ref",
+    "o25_a30_b20_c07_vs_ref",
+    "o25_a70_b05_c00_vs_ref",
+    "o25_a70_b05_c07_vs_ref",
+    "o25_a70_b20_c00_vs_ref",
+    "o25_a70_b20_c07_vs_ref",
+    "o55_a30_b05_c00_vs_ref",
+    "o55_a30_b05_c07_vs_ref",
+    "o55_a30_b20_c00_vs_ref",
+    "o55_a30_b20_c07_vs_ref",
+    "o55_a70_b05_c00_vs_ref",
+    "o55_a70_b05_c07_vs_ref",
+    "o55_a70_b20_c00_vs_ref",
+    "o55_a70_b20_c07_vs_ref"
+  ],
+  "m0_true_bb": -8.673617379884035e-19,
+  "tau_true_bb": 0.03059411708155671,
+  "pi0_true": 0.4,
+  "git_commit": "52b7544",
+  "timestamp": "2026-12-12T14:53:54",
+  "data_source": "ground_truth"
+}

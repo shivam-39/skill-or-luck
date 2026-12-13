@@ -1,4 +1,4 @@
-# One master seed per experiment (common.md section 4). P2 adds theirs below.
+# One master seed per experiment (common.md section 4). Grouped by owner.
 p1:
   eq_validation: 1001
   preflop_table: 1002
@@ -6,4 +6,13 @@ p1:
   ground_truth: 1004
   e3_variance_reduction: 1005
   game: 1006
-p2: {}
+p2:
+  synthetic: 2000
+  e1_power: 2001
+  e2_coverage: 2002
+  e4_peeking_sprt: 2004
+  e5_bayes_ppv: 2005
+  e6_ruin: 2006
+  e7_combined: 2007
+  h1_human: 2009
+  problems: 2100

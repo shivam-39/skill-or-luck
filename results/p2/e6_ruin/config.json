@@ -1,0 +1,19 @@
+{
+  "bankrolls_bb": [
+    100,
+    250,
+    500,
+    1000,
+    2000,
+    4000
+  ],
+  "R": 2000,
+  "horizon": 2000000,
+  "target_ruin": 0.05,
+  "cutoff_mult": 2,
+  "matchup": "o25_a70_b05_c07_vs_ref",
+  "cutoff_bb": 6826.590910069055,
+  "git_commit": "52b7544",
+  "timestamp": "2026-12-12T14:41:51",
+  "data_source": "ground_truth"
+}

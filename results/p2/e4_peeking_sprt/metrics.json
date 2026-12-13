@@ -1,0 +1,21 @@
+{
+  "e4_typeI_k1": 0.0515,
+  "e4_typeI_k10": 0.165,
+  "e4_typeI_k100": 0.3085,
+  "e4_sprt_typeI": 0.04,
+  "e4_sprt_power": 0.816,
+  "e4_sprt_mean_n_ratio": 0.6734566766722911,
+  "e4_sprt_sigma_bb": 9.01994631973773,
+  "e4_sprt_cap_frac_alt": 0.0,
+  "e4_sprt_n_fixed": 201203.73691971911,
+  "e4_sprt_raw_mean_hands": 135502.0,
+  "e4_sprt_adj_typeI": 0.051,
+  "e4_sprt_adj_power": 0.814,
+  "e4_sprt_adj_mean_hands": 129214.0,
+  "e4_oc_sprt_power_mu2": 0.284,
+  "e4_oc_fixed_power_mu2": 0.2577609558672773,
+  "e4_oc_sprt_hands_mu2": 145154.0,
+  "e4_oc_sprt_power_mu10": 0.99,
+  "e4_oc_sprt_hands_mu10": 62574.0,
+  "e4_mc_se_typeI": 0.004873397172404482
+}

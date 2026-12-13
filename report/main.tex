@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref,xcolor}
+\usepackage[numbers]{natbib}
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\makeatletter
+\newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textbf{\textcolor{red}{??\detokenize{#1}}}\fi}
+\makeatother
+\newcommand{\bbh}{\,bb/100}
+\title{Skill or Luck? Statistical Limits of Judging a Poker Player}
+\author{P1 Name \and P2 Name}
+\date{\today}
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_problem}
+\input{sections/03_engine}
+\input{sections/04_methods}
+\input{sections/04c_variance_reduction}
+\input{sections/05_results_p1}
+\input{sections/05_results_p2}
+\input{sections/06_demo_human}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\appendix
+\input{sections/A_problems}
+\end{document}

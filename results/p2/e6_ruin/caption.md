@@ -1,0 +1,1 @@
+Ruin probability vs bankroll (bb) for a player with mu=8.2 bb/100, sigma=9.0 bb per hand. Dots: R=2000 resampled paths each, bars +/-2 MC-SE; line: exp(-2 mu B / sigma^2).

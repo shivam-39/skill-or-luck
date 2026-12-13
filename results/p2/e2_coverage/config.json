@@ -1,0 +1,17 @@
+{
+  "n_grid": [
+    1000,
+    3000,
+    10000,
+    30000,
+    100000
+  ],
+  "R_fast": 2000,
+  "R_boot": 400,
+  "B": 499,
+  "alpha": 0.05,
+  "matchup": "o25_a70_b05_c07_vs_ref",
+  "git_commit": "52b7544",
+  "timestamp": "2026-12-12T14:40:40",
+  "data_source": "ground_truth"
+}

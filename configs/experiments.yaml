@@ -1,0 +1,86 @@
+# P2 experiment parameters. Scripts copy these into config.json.
+# Units: mu in bb/hand unless the name says bb100.
+synthetic:
+  pool_n: 2000000
+  mu_pos_bb: 0.05      # 5 bb/100
+  mu_zero_bb: 0.0
+  matchups: {syn_win: 0.05, syn_mirror: 0.0}
+
+# Matchup used for each role, per data source. Experiments refer to roles, not ids.
+# ground_truth ids come from P1's ground_truth.csv (decisions.md 2026-12-11, ground_truth v1):
+#   mirror = mirror_vs_ref (true mu = 0 by symmetry, 2M hands)
+#   win    = P1's main showcase o25_a70_b05_c07_vs_ref (8.2 bb/100, 2M hands; same matchup as P1's E3)
+# The player under test is the win pool: E1, E4 (SPRT) and E7 recentre it to mu = 0 for the null and
+# shift it to the target mu for the alternative, so sigma is the same everywhere. E4's peeking uses the mirror.
+matchups:
+  synthetic:    {mirror: syn_mirror, win: syn_win}
+  ground_truth: {mirror: mirror_vs_ref, win: o25_a70_b05_c07_vs_ref}
+
+e1_power:
+  mu_bb100: [2, 5, 10]
+  n_grid: [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000, 2000000]
+  R: 1000
+  alpha: 0.05
+  power: 0.8
+  # base pool = 'win' role (the player under test), centred and shifted by each mu
+
+e2_coverage:
+  # pool = 'win' role; target = pool mean
+  n_grid: [1000, 3000, 10000, 30000, 100000]
+  R_fast: 2000
+  R_boot: 400
+  B: 499
+  alpha: 0.05
+
+e4_peeking_sprt:
+  # peeking: 'mirror' role (true null by symmetry). SPRT: 'win' role recentred to 0 (null) and to mu1 (alt)
+  n_max: 100000
+  looks: [1, 2, 5, 10, 20, 50, 100]
+  R: 2000
+  alpha: 0.05
+  beta: 0.2
+  batch_m: 1000
+  mu1_bb100: 5
+  max_batches: 1000
+  R_sprt: 1000
+  # SPRT designed for mu1 = 5 bb/100, run at other true win rates (operating characteristic)
+  oc_mu_bb100: [0, 2, 3.5, 5, 7.5, 10]
+  R_oc: 500
+
+e5_bayes_ppv:
+  n_players: 20000
+  n_grid: [1000, 3000, 10000, 30000, 100000, 300000]
+  alpha: 0.05
+  calib_n: 10000
+  # Controlled population (same for both sources): each player's true win rate is drawn from
+  # this discrete distribution (bb/100), with an exact mass at 0 for break-even players.
+  # 70% of weight has |mu| < 2 bb/100. Each player's hands come from a 'shape' pool recentred and
+  # shifted to that mu: synthetic = one synthetic pool; ground_truth = a zoo matchup drawn uniformly
+  # (real heavy tails, sigma varies by playing style).
+  pop_mus_bb100: [-10, -5, -2, -1, 0, 1, 2, 5, 10]
+  pop_weights:   [0.03, 0.05, 0.07, 0.15, 0.40, 0.15, 0.07, 0.05, 0.03]
+  pop_pool_n: 400000
+
+e6_ruin:
+  # pool = 'win' role, unshifted (needs a true winner)
+  bankrolls_bb: [100, 250, 500, 1000, 2000, 4000]
+  R: 2000
+  horizon: 2000000
+  target_ruin: 0.05
+  cutoff_mult: 2   # wealth at which a path counts as safe = mult x bankroll with formula ruin 0.001
+
+e7_combined:
+  # 'win' role shifted to mu_bb100; c and sigmas from P1's E3 when it used the same matchup
+  mu_bb100: 5
+  alpha: 0.05
+  power: 0.8
+  R: 500
+  eb_prior_m0_bb: 0.0
+  eb_prior_tau_bb100: 3.0      # fallback if E5 has not been run
+  eb_threshold: 0.95           # naive rule (shown for contrast)
+  # calibrated rule: smallest threshold with Type I <= alpha on R_cal null paths, then evaluated on fresh paths
+  R_cal: 500
+
+h1_human:
+  responses_csv: data/human/responses.csv
+  B: 5000

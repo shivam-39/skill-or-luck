@@ -1,0 +1,1 @@
+Mean hands to decision at true win rate 5 bb/100 (alpha=0.05, target power 0.80), per method stack, log scale; R=500 paths per row, labels give estimated Type I (a) and power. Pink = error rates outside nominal. Per-hand sigma in bb.

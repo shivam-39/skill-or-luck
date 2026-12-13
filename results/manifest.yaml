@@ -24,12 +24,16 @@ experiments:
            e2_cov_clt_100k, e2_cov_boot_100k, e2_mc_se]}
   e4_peeking_sprt: {owner: p2, figure: fig_e4_peeking,
     keys: [e4_typeI_k1, e4_typeI_k10, e4_typeI_k100, e4_sprt_typeI, e4_sprt_power,
-           e4_sprt_mean_n_ratio]}
+           e4_sprt_mean_n_ratio, e4_sprt_sigma_bb, e4_oc_sprt_power_mu2, e4_oc_fixed_power_mu2,
+           e4_oc_sprt_hands_mu2, e4_oc_sprt_power_mu10, e4_oc_sprt_hands_mu10]}
   e5_bayes_ppv:  {owner: p2, figure: fig_e5_ppv,
-    keys: [e5_ppv_n10k, e5_ppv_n100k, e5_tau_true_bb100, e5_tau_eb_bb100]}
+    keys: [e5_ppv_n10k, e5_ppv_n100k, e5_tau_true_bb100, e5_tau_eb_bb100, e5_base_rate_winner,
+           e5_sens_n10k, e5_sens_n100k, e5_pi0_true, e5_pi0_eb, e5_ece_normal, e5_ece_spike, e5_ece_oracle]}
   e6_ruin:       {owner: p2, figure: fig_e6_ruin,
     keys: [e6_ruin_sim_B1000, e6_ruin_formula_B1000, e6_bankroll_5pct_bb]}
   e7_combined:   {owner: p2, figure: fig_e7_combined,
-    keys: [e7_n_raw_fixed, e7_n_best, e7_speedup_x]}
+    keys: [e7_n_raw_fixed, e7_n_best, e7_speedup_x, e7_n_fixed_both, e7_n_sprt_raw, e7_n_sprt_both,
+           e7_n_bayes_seq, e7_bayes_seq_typeI, e7_bayes_seq_power, e7_bayes_cal_threshold, e7_n_bayes_cal,
+           e7_bayes_cal_typeI, e7_bayes_cal_power]}
   h1_human:      {owner: p2, figure: fig_h1_human,
     keys: [h1_n_participants, h1_n_rounds, h1_brier_human, h1_brier_posterior, h1_pvalue]}

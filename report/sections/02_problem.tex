@@ -1,0 +1,12 @@
+% owner: P2
+\section{Problem statement}
+Let $X_i$ be the profit of the player under test in hand $i$ (big blinds), i.i.d.\ with mean $\mu$ (win rate; reported in bb/100) and standard deviation $\sigma$ (bb per hand). We ask:
+\begin{description}
+\item[RQ1] How many hands give 80\% power at $\alpha=0.05$, and does the normal-theory formula match simulation?
+\item[RQ2] How well do CLT, $t$, bootstrap and block-bootstrap intervals cover on heavy-tailed poker data?
+\item[RQ3] How much variance and sample size does the all-in equity adjustment (plus a control variate) save? (Section~\ref{sec:varred}.)
+\item[RQ4] How much does peeking inflate Type I error, and does the SPRT fix it?
+\item[RQ5] What share of apparent winners truly win, as a function of $n$?
+\item[RQ6] What bankroll gives a target risk of ruin, and is the Brownian formula accurate?
+\end{description}
+A combined experiment (E7) measures the total saving when the methods are stacked.

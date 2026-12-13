@@ -1,0 +1,34 @@
+{
+  "n_max": 100000,
+  "looks": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "R": 2000,
+  "alpha": 0.05,
+  "beta": 0.2,
+  "batch_m": 1000,
+  "mu1_bb100": 5,
+  "max_batches": 1000,
+  "R_sprt": 1000,
+  "oc_mu_bb100": [
+    0,
+    2,
+    3.5,
+    5,
+    7.5,
+    10
+  ],
+  "R_oc": 500,
+  "mirror": "mirror_vs_ref",
+  "win": "o25_a70_b05_c07_vs_ref",
+  "sigma_bb": 9.01994631973773,
+  "git_commit": "52b7544",
+  "timestamp": "2026-12-12T14:55:24",
+  "data_source": "ground_truth"
+}

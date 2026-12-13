@@ -1,0 +1,1 @@
+Left: share of apparent winners (one-sided z-test, alpha=0.05) who truly win (PPV) and share of true winners detected, vs n; 20,000 simulated players whose true win rates come from a known distribution (40% exactly break-even) and whose hands come from 17 real playing styles; bars +/-2 MC-SE. Right: reliability of P(mu>0) at n=10,000 under three priors.

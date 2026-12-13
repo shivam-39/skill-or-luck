@@ -10,4 +10,7 @@ The posterior uses a normal prior fitted to the true win rates of the heroes in 
 The mirror bot and heroes with $|\mu| < 1$\bbh{} are excluded so that every round has a clear answer.
 Each answer is stored as one row (participant token, round, sample size, observed and true win rate, the participant's probability and the posterior's).
 
-% --- P2: H1 analysis goes here ---
+% ---- P2: H1 analysis ----
+\subsection{Human judgement versus the posterior (H1)}
+\res{h1_n_participants} participants gave \res{h1_n_rounds} probability judgements. Their mean Brier score was \res{h1_brier_human} against \res{h1_brier_posterior} for the Bayesian posterior (paired Wilcoxon signed-rank test on participant means, $p=\res{h1_pvalue}$). With so few participants this is a pilot study.
+\begin{figure}[t]\centering\includegraphics[width=0.9\linewidth]{figures/fig_h1_human.pdf}\caption{H1 human vs posterior Brier scores.}\label{fig:h1}\end{figure}

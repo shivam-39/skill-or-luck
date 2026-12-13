@@ -1,0 +1,12 @@
+{
+  "h1_n_participants": 12,
+  "h1_n_rounds": 120,
+  "h1_brier_human": 0.2559356755618473,
+  "h1_brier_posterior": 0.23623403046404634,
+  "h1_pvalue": 0.10986328125,
+  "h1_mean_diff": 0.019701645097800945,
+  "h1_diff_ci_lo": -0.0019781619062574233,
+  "h1_diff_ci_hi": 0.043713765103555256,
+  "h1_overconf_human": 0.22557747130974512,
+  "h1_overconf_posterior": 0.08612331807342236
+}

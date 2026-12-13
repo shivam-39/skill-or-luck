@@ -1,0 +1,8 @@
+{
+  "responses_csv": "data/human/responses.csv",
+  "B": 5000,
+  "n_participants": 12,
+  "git_commit": "52b7544",
+  "timestamp": "2026-12-12T11:52:42",
+  "data_source": "synthetic"
+}
