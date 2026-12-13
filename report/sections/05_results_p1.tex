@@ -2,7 +2,7 @@
 \section{Results}
 
 \subsection{What poker results look like}
-Figure~\ref{fig:gt} shows per-hand profit for the main showcase hero. The standard deviation is \res{gt_sigma_bb_showcase}\,bb per hand and the excess kurtosis is \res{gt_kurtosis_showcase}: most hands win or lose a blind or two, while rare large pots carry most of the variance. A normal curve with the same mean and standard deviation badly misses the tails.
+Fig.~\ref{fig:gt} shows per-hand profit for the main showcase hero. The standard deviation is \res{gt_sigma_bb_showcase}\,bb per hand and the excess kurtosis is \res{gt_kurtosis_showcase}: most hands win or lose a blind or two, while rare large pots carry most of the variance. A normal curve with the same mean and standard deviation badly misses the tails.
 An all-in is called in only a fraction \res{gt_allin_frac_showcase} of the hands, because the bots raise at most three times per street with pot-sized bets.
 
 \begin{figure}[t]
@@ -16,7 +16,7 @@ An all-in is called in only a fraction \res{gt_allin_frac_showcase} of the hands
 On the main showcase matchup ($\mu = \res{gt_mu_showcase_bb100}$\bbh), the all-in adjustment lowers $\sigma$ from \res{e3_sigma_raw_bb} to \res{e3_sigma_allin_bb}\,bb per hand, a variance reduction of \res{e3_var_red_allin_pct}\%.
 The control variate alone lowers it to \res{e3_sigma_cv_bb}\,bb (\res{e3_var_red_cv_pct}\%), and both together to \res{e3_sigma_both_bb}\,bb (\res{e3_var_red_both_pct}\%).
 The hands needed for 80\% power fall from \res{e3_n_raw} to \res{e3_n_both}, a saving of \res{e3_n_saving_both_pct}\%.
-Across all \res{e3_n_matchups} winning heroes the combined reduction lies between \res{e3_var_red_both_pct_min}\% and \res{e3_var_red_both_pct_max}\% (Figure~\ref{fig:e3}).
+Across all \res{e3_n_matchups} winning heroes the combined reduction lies between \res{e3_var_red_both_pct_min}\% and \res{e3_var_red_both_pct_max}\% (Fig.~\ref{fig:e3}).
 
 None of the estimators is biased: paired tests of each estimator against the raw profit give $p = \res{e3_unbiased_pvalue}$ (all-in), \res{e3_pvalue_cv} (control variate) and \res{e3_pvalue_both} (both).
 The sample-size formula also holds on these heavy-tailed data: drawing 500 samples of the formula's $n$ from held-out hands, a one-sided test rejected in a fraction \res{e3_power_raw} of samples for the raw estimator and \res{e3_power_both} for the combined one, against a target of 0.80 (Monte Carlo s.e.\ \res{e3_power_mc_se}).

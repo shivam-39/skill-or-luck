@@ -133,16 +133,21 @@ def main():
     best_row = tab[valid].sort_values("mean_hands").iloc[0]
     n_best = float(best_row.mean_hands)
 
-    fig, ax = plotting.new_figure("full", height_ratio=0.55)
+    fig, ax = plotting.new_figure("half", height_ratio=0.95)
     y = np.arange(len(tab))[::-1]
     ax.barh(y, tab.mean_hands, color=[plotting.PALETTE[0] if v else plotting.PALETTE[3] for v in tab.valid])
     for yi, r in zip(y, tab.itertuples()):
-        ax.text(r.mean_hands * 1.08, yi, f"a={r.typeI:.2f}, pow={r.power:.2f}", va="center", fontsize=7)
+        ax.text(r.mean_hands * 1.06, yi, f"a={r.typeI:.2f}\npow={r.power:.2f}", va="center", fontsize=6,
+                linespacing=0.9)
+    short = (tab["stack"].str.replace("Fixed-n z-test, raw", "Fixed n, raw").str.replace("Fixed-n, ", "Fixed n, ")
+             .str.replace("Bayesian sequential, ", "Bayes, ").str.replace("all-in adjusted", "all-in adj.")
+             .str.replace(" reducers", ""))
     ax.set_yticks(y)
-    ax.set_yticklabels(tab["stack"])
+    ax.set_yticklabels(short, fontsize=7)
     ax.set_xscale("log")
-    ax.set_xlim(tab.mean_hands.min() * 0.5, tab.mean_hands.max() * 12)
-    ax.set_xlabel("mean hands to decision (true win rate 5 bb/100)")
+    ax.set_xlim(tab.mean_hands.min() * 0.5, tab.mean_hands.max() * 6)
+    ax.set_xlabel("mean hands to decision")
+    fig.tight_layout()
 
     metrics = {"e7_n_raw_fixed": n_raw, "e7_n_best": n_best, "e7_speedup_x": n_raw / n_best,
                "e7_best_is_sprt_both": int(best_row["stack"] == "SPRT, both reducers"),

@@ -8,5 +8,9 @@
   "h1_diff_ci_lo": -0.0019781619062574233,
   "h1_diff_ci_hi": 0.043713765103555256,
   "h1_overconf_human": 0.22557747130974512,
-  "h1_overconf_posterior": 0.08612331807342236
+  "h1_overconf_posterior": 0.08612331807342236,
+  "h1_judge_slope": 1.6,
+  "h1_judge_noise_sd": 1.0,
+  "h1_env_sigma_bb": 14.9,
+  "h1_env_tau_bb100": 3.45
 }

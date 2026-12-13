@@ -78,3 +78,10 @@ Code: `bayes.py` gained `spike_slab_fit`, `spike_slab_prob_positive`, `discrete_
 - refs.bib: all 12 entries verified (AIVAT, DeepStack, Libratus, Wald, Johari et al., Malek et al., Efron 1979/2010, Kunsch, Brier, Tversky-Kahneman, Feller); P2 entries completed with volume, pages and DOI.
 - Tests: 65 passed, 1 skipped (P1's stub test; stub deleted by P1). `scripts/check_manifest.py`: 11/11; collate OK.
 - Remaining: title page still shows "P1 Name / P2 Name" in main.tex; optional test that the app calls `sol.inference.bayes.posterior_prob_positive`; whether to collect real H1 data instead of simulated respondents (team decision).
+
+## 2026-12-13 - final report in IEEE format
+- main.tex now uses IEEEtran conference format with the author block (Aditi Pagey, Shivam Yadav, UCSD emails), newtx Times fonts and IEEEtranN references; it builds with `tectonic main.tex`. Total 10 pages: main text through about page 6.5, references on page 7, Appendix A (full result tables) on pages 8-9, Appendix B (problem solutions) on page 10.
+- H1 reframed as a simulated human-like judgement environment. The method is in the text: judges report logit^-1(k logit P_post + eps) with k = 1.6 and s = 1.0, the environment's tau is 3.45 bb/100 and sigma 14.9 bb per hand. Results now include the CI of the difference [-0.002, 0.044], extremity 0.226 vs 0.086, the largest gap at 1,000 hands, and the observation that 12 judges x 10 rounds is underpowered. Numbers are unchanged.
+- Figures: captions describe each panel; E7 and H1 are now column-width; the E4 layout is fixed; figures 1-9 appear in order inside the main text.
+- Appendix A tables come from `scripts/p2_tables.py` (8 tables). `make report` = collate + p2_tables + latexmk or tectonic.
+- 65 tests passed, 1 skipped; collate exports 110 numbers.

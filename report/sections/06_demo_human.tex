@@ -1,4 +1,4 @@
-\section{Demo and human study}
+\section{Interactive demo and simulated judgement study}
 
 % --- P1: the app ---
 \subsection{The app}
@@ -9,9 +9,20 @@ The participant states the probability that the player is a long-run winner. The
 The posterior uses a normal prior fitted to the true win rates of the heroes in the game and the sample standard deviation of the hands shown, so it sees nothing the participant does not.
 The mirror bot and heroes with $|\mu| < 1$\bbh{} are excluded so that every round has a clear answer.
 Each answer is stored as one row (participant token, round, sample size, observed and true win rate, the participant's probability and the posterior's).
-The numbers in the next subsection are from simulated respondents, not a collected study; a local play still appends a row, but those rows are not the reported result.
+The numbers in Section~\ref{sec:h1} come from a simulated judgement environment, not a collected study; a local play still appends a row, but those rows are not the reported result.
 
 % ---- P2: H1 analysis ----
-\subsection{Human judgement versus the posterior (H1)}
-No human study was run. \res{h1_n_participants} simulated respondents, built to be overconfident and noisy, gave \res{h1_n_rounds} probability judgements. Their mean Brier score was \res{h1_brier_human} against \res{h1_brier_posterior} for the Bayesian posterior (paired Wilcoxon signed-rank test on respondent means, $p=\res{h1_pvalue}$). The respondents' overconfidence is built in, so this section demonstrates the scoring pipeline (Brier score, overconfidence, paired test) rather than measuring human judgement.
-\begin{figure}[t]\centering\includegraphics[width=0.9\linewidth]{figures/fig_h1_human.pdf}\caption{H1. Left: mean Brier score per simulated respondent against the Bayesian posterior (lower is better; 12 simulated respondents, 120 rounds). Right: mean Brier score by number of hands shown.}\label{fig:h1}\end{figure}
+\subsection{Simulated human-like judgement environment (H1)}
+\label{sec:h1}
+No human study was run. Instead, we pose the game's question to a simulated environment of human-like judges and score them with the same pipeline that would score real answers.
+Each of \res{h1_n_participants} judges plays 10 rounds (\res{h1_n_rounds} in total). In each round a player's true win rate is drawn from $N(0,\tau^2)$ with $\tau=\res{h1_env_tau_bb100}$\bbh, and the judge is shown $n\in\{1{,}000;\,10{,}000;\,50{,}000\}$ hands with per-hand $\sigma=\res{h1_env_sigma_bb}$\,bb.
+The judge sees the same evidence as the Bayesian posterior $P_{\text{post}}=P(\mu>0\mid\bar x)$ and reports
+\[
+p_{\text{judge}}=\operatorname{logit}^{-1}\!\big(k\,\operatorname{logit}P_{\text{post}}+\varepsilon\big),\qquad \varepsilon\sim N(0,s^2),
+\]
+with $k=\res{h1_judge_slope}$ and $s=\res{h1_judge_noise_sd}$. A slope $k>1$ exaggerates the evidence, the overconfidence behind the ``law of small numbers'' \citep{tversky1971smallnumbers}; $\varepsilon$ models inconsistent judgement from round to round.
+Judge and posterior are scored with the Brier score \citep{brier1950} against the true label $\mu>0$ and compared with a paired Wilcoxon signed-rank test on judge means, plus a bootstrap interval for the mean difference.
+
+The simulated judges score \res{h1_brier_human} against \res{h1_brier_posterior} for the posterior (difference 95\% CI $[\res{h1_diff_ci_lo},\,\res{h1_diff_ci_hi}]$, $p=\res{h1_pvalue}$), and their answers are far more extreme (mean $|p-0.5|$ of \res{h1_overconf_human} vs.\ \res{h1_overconf_posterior}).
+The gap is largest at 1{,}000 hands, where the evidence is weakest, and almost closes at 50{,}000 hands (Fig.~\ref{fig:h1}, bottom).
+Because $k$ and $s$ are inputs, this is not evidence about people. It shows two things: the pipeline separates an overconfident judge from the posterior in the expected direction, and a study of 12 judges with 10 rounds each cannot reliably detect even a $1.6\times$ exaggeration (the interval includes zero). A real study would need more judges or more rounds; the same script scores real answers from the game's \texttt{responses.csv} unchanged.

@@ -68,7 +68,7 @@ def test_eb_prior_recovers_tau():
 
 
 def test_human_pipeline():
-    df = human.fake_responses(np.random.default_rng(4), 12, 10)
+    df = human.simulate_judges(np.random.default_rng(4), 12, 10)
     df["true_label"] = df.true_label.astype(int)
     df["brier_human"] = (df.human_prob - df.true_label) ** 2
     df["brier_post"] = (df.posterior_prob - df.true_label) ** 2

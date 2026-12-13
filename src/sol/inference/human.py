@@ -47,19 +47,25 @@ def by_n(df) -> pd.DataFrame:
     return df.groupby("n_hands")[["brier_human", "brier_post"]].mean().reset_index()
 
 
-def fake_responses(rng, n_participants=12, n_rounds=10, sigma=14.9, m0=0.0, tau=0.0345):
-    """Simulated respondents (overconfident, noisy). Per decisions.md (2026-12-13) these are the reported H1 data: no human study was run."""
+def simulate_judges(rng, n_participants=12, n_rounds=10, sigma=14.9, m0=0.0, tau=0.0345,
+                    n_hands=(1000, 10000, 50000), slope=1.6, noise_sd=1.0):
+    """Simulated human-like judges: the reported H1 data (decisions.md 2026-12-13; no human study was run).
+
+    Each round mirrors the game: a player with mu ~ N(m0, tau^2) (bb/hand) is shown n hands with mean
+    xbar ~ N(mu, sigma^2/n). The judge reports sigmoid(slope * logit(posterior) + N(0, noise_sd^2)):
+    slope > 1 exaggerates the evidence (overconfidence), the noise is inconsistent judgement.
+    """
     from sol.inference.bayes import posterior_prob_positive
     rows = []
     for p in range(n_participants):
         for r in range(n_rounds):
-            n = int(rng.choice([1000, 10000, 50000]))
+            n = int(rng.choice(list(n_hands)))
             mu = rng.normal(m0, tau)
             xbar = rng.normal(mu, sigma / np.sqrt(n))
             post = float(posterior_prob_positive(xbar, n, sigma, m0, tau))
             logit = np.log(np.clip(post, 1e-3, 1 - 1e-3) / (1 - np.clip(post, 1e-3, 1 - 1e-3)))
-            human = float(1 / (1 + np.exp(-(1.6 * logit + rng.normal(0, 1.0)))))
-            rows.append({"participant_id": f"fake{p}", "round": r, "timestamp": "", "matchup_id": "fake",
+            human = float(1 / (1 + np.exp(-(slope * logit + rng.normal(0, noise_sd)))))
+            rows.append({"participant_id": f"sim{p}", "round": r, "timestamp": "", "matchup_id": "simulated",
                          "n_hands": n, "xbar_bb100": xbar * 100, "true_mu_bb100": mu * 100,
                          "true_label": int(mu > 0), "human_prob": human, "posterior_prob": post})
     return pd.DataFrame(rows)

@@ -84,3 +84,14 @@ e7_combined:
 h1_human:
   responses_csv: data/human/responses.csv
   B: 5000
+  # Simulated human-like judgement environment (--source synthetic; the reported H1 data).
+  # Rounds mirror the game; the judge reports sigmoid(slope * logit(posterior) + N(0, noise_sd^2)).
+  sim:
+    n_respondents: 12
+    n_rounds: 10
+    n_hands: [1000, 10000, 50000]
+    sigma_bb: 14.9          # per-hand sd of the environment
+    prior_m0_bb100: 0.0     # true win rates ~ N(m0, tau^2)
+    prior_tau_bb100: 3.45
+    slope: 1.6              # > 1 = overconfident (exaggerates the evidence)
+    noise_sd: 1.0           # logit-scale judgement noise

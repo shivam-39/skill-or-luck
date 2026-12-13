@@ -1,4 +1,8 @@
-"""H1: do people's probability judgements beat the Bayesian posterior? (Brier score, paired test)."""
+"""H1: probability judgements vs the Bayesian posterior (Brier score, paired test).
+
+--source synthetic runs the simulated human-like judgement environment (the reported H1 data);
+any other source scores real answers from data/human/responses.csv.
+"""
 import numpy as np
 import pandas as pd
 
@@ -18,8 +22,11 @@ def main():
     path = ROOT / cfg["responses_csv"]
     if args.source == "synthetic":
         if path.exists() and path.stat().st_size > 0:
-            print(f"note: {path} exists but --source synthetic uses simulated participants")
-        df = human.fake_responses(rng_fake)
+            print(f"note: {path} exists but --source synthetic uses the simulated judges")
+        sim = cfg["sim"]
+        df = human.simulate_judges(rng_fake, sim["n_respondents"], sim["n_rounds"], sim["sigma_bb"],
+                                   sim["prior_m0_bb100"] / 100, sim["prior_tau_bb100"] / 100,
+                                   sim["n_hands"], sim["slope"], sim["noise_sd"])
         df["true_label"] = df["true_label"].astype(int)
         df["brier_human"] = (df.human_prob - df.true_label) ** 2
         df["brier_post"] = (df.posterior_prob - df.true_label) ** 2
@@ -30,39 +37,46 @@ def main():
     oc = human.overconfidence(df)
     bn = human.by_n(df)
 
-    fig, axes = plotting.new_figure("full", ncols=2, height_ratio=0.42)
+    plotting.setup()
+    fig, axes = plotting.plt.subplots(2, 1, figsize=(plotting.WIDTH["half"], 4.2))
     ax = axes[0]
     for _, r in t.iterrows():
         ax.plot([0, 1], [r.brier_human, r.brier_post], color="grey", lw=0.6, alpha=0.7)
     ax.scatter(np.zeros(len(t)), t.brier_human, color=plotting.PALETTE[1], s=14, zorder=3)
     ax.scatter(np.ones(len(t)), t.brier_post, color=plotting.PALETTE[0], s=14, zorder=3)
     ax.set_xticks([0, 1])
-    ax.set_xticklabels(["human", "posterior"])
-    ax.set_ylabel("Brier score per participant")
+    ax.set_xticklabels(["simulated judge", "posterior"])
+    ax.set_ylabel("Brier score per judge")
     ax = axes[1]
     x = np.arange(len(bn))
-    ax.bar(x - 0.2, bn.brier_human, 0.4, label="human", color=plotting.PALETTE[1])
+    ax.bar(x - 0.2, bn.brier_human, 0.4, label="simulated judge", color=plotting.PALETTE[1])
     ax.bar(x + 0.2, bn.brier_post, 0.4, label="posterior", color=plotting.PALETTE[0])
     ax.set_xticks(x)
     ax.set_xticklabels([f"{int(v):,}" for v in bn.n_hands])
     ax.set_xlabel("hands shown N")
     ax.set_ylabel("mean Brier score")
-    ax.legend()
+    ax.set_ylim(0, 1.3 * float(max(bn.brier_human.max(), bn.brier_post.max())))
+    ax.legend(ncol=2, loc="upper center", fontsize=7)
+    fig.tight_layout()
 
     metrics = {"h1_n_participants": int(df.participant_id.nunique()), "h1_n_rounds": int(len(df)),
                "h1_brier_human": float(df.brier_human.mean()), "h1_brier_posterior": float(df.brier_post.mean()),
                "h1_pvalue": test["pvalue"], "h1_mean_diff": test["mean_diff"],
                "h1_diff_ci_lo": test["ci_lo"], "h1_diff_ci_hi": test["ci_hi"],
                "h1_overconf_human": oc["human"], "h1_overconf_posterior": oc["posterior"]}
-    finding = (f"{metrics['h1_n_participants']} simulated respondents: Brier human {metrics['h1_brier_human']:.3f} vs "
+    if args.source == "synthetic":
+        metrics.update({"h1_judge_slope": float(sim["slope"]), "h1_judge_noise_sd": float(sim["noise_sd"]),
+                        "h1_env_sigma_bb": float(sim["sigma_bb"]), "h1_env_tau_bb100": float(sim["prior_tau_bb100"])})
+    finding = (f"{metrics['h1_n_participants']} simulated judges: Brier judge {metrics['h1_brier_human']:.3f} vs "
                f"posterior {metrics['h1_brier_posterior']:.3f}; Wilcoxon p={test['pvalue']:.3g}, mean difference "
-               f"{test['mean_diff']:.3f} [{test['ci_lo']:.3f}, {test['ci_hi']:.3f}]. Simulated judges, not a human study.")
+               f"{test['mean_diff']:.3f} [{test['ci_lo']:.3f}, {test['ci_hi']:.3f}]. Simulated judgement environment, "
+               f"not a human study.")
     save_result("p2", EXP, metrics, {**cfg, "n_participants": metrics["h1_n_participants"]},
                 figures={"fig_h1_human": fig},
                 tables={"table_participants": t, "table_by_n": bn},
-                caption=(f"Left: per-participant mean Brier score, simulated human-like judge vs Bayesian posterior (lower is better; "
-                         f"{metrics['h1_n_participants']} simulated respondents, {metrics['h1_n_rounds']} rounds). "
-                         f"Right: mean Brier by number of hands shown."),
+                caption=(f"Top: mean Brier score of each simulated judge and of the Bayesian posterior on the same rounds "
+                         f"(lower is better; {metrics['h1_n_participants']} judges, {metrics['h1_n_rounds']} rounds). "
+                         f"Bottom: mean Brier score by number of hands shown."),
                 finding=finding, source=args.source)
     print(finding)
 

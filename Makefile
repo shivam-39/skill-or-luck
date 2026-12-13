@@ -23,7 +23,8 @@ collate:
 	$(PY) scripts/check_manifest.py && $(PY) scripts/collate.py
 
 report: collate
-	cd report && latexmk -pdf main.tex
+	$(PY) scripts/p2_tables.py
+	cd report && (command -v latexmk >/dev/null && latexmk -pdf main.tex || tectonic main.tex)
 
 all: test p1-all p2-all report
 

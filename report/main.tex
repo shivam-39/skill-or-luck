@@ -1,17 +1,32 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref,xcolor}
-\usepackage[numbers]{natbib}
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
 \makeatletter
 \newcommand{\res}[1]{\ifcsname res@#1\endcsname\csname res@#1\endcsname\else\textbf{\textcolor{red}{??\detokenize{#1}}}\fi}
 \makeatother
 \newcommand{\bbh}{\,bb/100}
-\title{Skill or Luck? Statistical Limits of Judging a Poker Player}
-\author{P1 Name \and P2 Name}
-\date{\today}
+% allow two wide figures at the top of a page so all figures stay inside the main text
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+
 \begin{document}
+\title{Skill or Luck? Statistical Limits of Judging a Poker Player}
+\author{
+\IEEEauthorblockN{Aditi Pagey}
+\IEEEauthorblockA{University of California San Diego\\ apagey@ucsd.edu}
+\and
+\IEEEauthorblockN{Shivam Yadav}
+\IEEEauthorblockA{University of California San Diego\\ s4yadav@ucsd.edu}
+}
 \maketitle
+
 \input{sections/00_abstract}
 \input{sections/01_introduction}
 \input{sections/02_problem}
@@ -23,8 +38,14 @@
 \input{sections/06_demo_human}
 \input{sections/07_discussion}
 \input{sections/08_conclusion}
-\bibliographystyle{plainnat}
+
+\bibliographystyle{IEEEtranN}
 \bibliography{refs}
-\appendix
+
+% Additional material: not part of the 10-page main text.
+\clearpage
+\onecolumn
+\appendices
+\input{sections/A_additional}
 \input{sections/A_problems}
 \end{document}

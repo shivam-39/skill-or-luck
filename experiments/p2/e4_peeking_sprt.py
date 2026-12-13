@@ -52,7 +52,7 @@ def main():
         beta=cfg["beta"], max_b=cfg["max_batches"], R=cfg["R_oc"]))
     oc["sprt_reject_mc_se"] = [mc_se(p, cfg["R_oc"]) for p in oc.sprt_reject]
 
-    fig, axes = plotting.new_figure("full", ncols=3, height_ratio=0.34)
+    fig, axes = plotting.new_figure("full", ncols=3, height_ratio=0.4)
     ax = axes[0]
     ax.errorbar(peek.K, peek.typeI, yerr=2 * peek.mc_se, marker="o", ms=3, capsize=2, label="repeated z-test")
     ax.axhline(cfg["alpha"], color="grey", ls="--", lw=0.8)
@@ -64,20 +64,21 @@ def main():
     ax = axes[1]
     for j, (k, lab) in enumerate((("raw", "raw"), ("allin_adj", "all-in adj."))):
         ax.hist(np.log10(stops[k]), bins=30, alpha=0.6, label=lab, color=plotting.PALETTE[j])
-    ax.set_xlabel("log10 hands to decision\n(true mu = 5 bb/100)")
+    ax.set_xlabel("log10 hands to decision")
     ax.set_ylabel("paths")
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=7, loc="upper left")
     ax = axes[2]
     ax.errorbar(oc.mu_true_bb100, oc.sprt_reject, yerr=2 * oc.sprt_reject_mc_se, marker="o", ms=3, capsize=2,
-                label="SPRT (mu1 = 5)")
+                label="SPRT")
     ax.plot(oc.mu_true_bb100, oc.fixed_reject, marker="s", ms=3, label="fixed n")
     ax2 = ax.twinx()
     ax2.plot(oc.mu_true_bb100, oc.sprt_mean_hands / 1000, color="grey", ls=":", lw=1)
-    ax2.set_ylabel("SPRT mean hands (1000s), dotted", fontsize=7)
+    ax2.set_ylabel("SPRT mean hands (1000s)", fontsize=7)
     ax2.grid(False)
     ax.set_xlabel("true win rate (bb/100)")
     ax.set_ylabel("P(declare winner)")
-    ax.legend(fontsize=7, loc="center right")
+    ax.legend(fontsize=7, loc="lower right")
+    fig.tight_layout(w_pad=0.6)
 
     r = sp["raw"]
     k_get = lambda K: float(t1.get(K, t1[max(t1)]))

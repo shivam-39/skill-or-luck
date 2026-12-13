@@ -36,4 +36,6 @@ experiments:
            e7_n_bayes_seq, e7_bayes_seq_typeI, e7_bayes_seq_power, e7_bayes_cal_threshold, e7_n_bayes_cal,
            e7_bayes_cal_typeI, e7_bayes_cal_power]}
   h1_human:      {owner: p2, figure: fig_h1_human,
-    keys: [h1_n_participants, h1_n_rounds, h1_brier_human, h1_brier_posterior, h1_pvalue]}
+    keys: [h1_n_participants, h1_n_rounds, h1_brier_human, h1_brier_posterior, h1_pvalue,
+           h1_diff_ci_lo, h1_diff_ci_hi, h1_overconf_human, h1_overconf_posterior, h1_judge_slope,
+           h1_judge_noise_sd, h1_env_sigma_bb, h1_env_tau_bb100]}
