@@ -31,6 +31,7 @@ def main():
     step = cfg["n_max"] // 100
     Z = peek_z_paths(pool, cfg["R"], cfg["n_max"], step, draw_seeds(rng_peek, cfg["R"]), float(pool.mean()))
     t1 = type1_by_looks(Z, cfg["looks"], cfg["n_max"], step, zc)
+    sigma_mirror = float(pool.std(ddof=1))
     peek = pd.DataFrame({"K": list(t1), "typeI": list(t1.values())})
     peek["mc_se"] = [mc_se(p, cfg["R"]) for p in peek.typeI]
 
@@ -100,15 +101,15 @@ def main():
                f"{metrics['e4_typeI_k100']:.3f}. SPRT: Type I {r['typeI']:.3f}, power {r['power']:.2f}, mean "
                f"{r['mean_hands_alt']:,.0f} hands = {r['mean_n_ratio']:.2f}x fixed n. Designed for 5 bb/100 but true "
                f"2 bb/100: SPRT detects {metrics['e4_oc_sprt_power_mu2']:.2f} (fixed n {metrics['e4_oc_fixed_power_mu2']:.2f}).")
-    save_result("p2", EXP, metrics, {**cfg, "mirror": mir, "win": win, "sigma_bb": r["sigma_bb"]},
+    save_result("p2", EXP, metrics, {**cfg, "mirror": mir, "win": win, "sigma_bb": r["sigma_bb"], "sigma_mirror_bb": sigma_mirror},
                 figures={"fig_e4_peeking": fig},
                 tables={"table_peeking": peek, "table_sprt": sp_tab, "table_sprt_stops": stops, "table_sprt_oc": oc},
                 caption=(f"Left: Type I error of a one-sided z-test (alpha=0.05) at K equally spaced looks up to "
-                         f"{cfg['n_max']:,} hands on the mirror match, R={cfg['R']} paths, bars +/-2 MC-SE; star: SPRT. "
+                         f"{cfg['n_max']:,} hands on the mirror match (sigma={sigma_mirror:.2f} bb per hand), R={cfg['R']} paths, bars +/-2 MC-SE; star: SPRT. "
                          f"Middle: SPRT hands to decision at a true 5 bb/100 (R={cfg['R_sprt']}). Right: probability of "
                          f"declaring a winner when the SPRT (designed for 5 bb/100) and the fixed-n test meet other true "
                          f"win rates (R={cfg['R_oc']}); dotted: SPRT mean hands. Batches of {cfg['batch_m']} hands; "
-                         f"sigma={r['sigma_bb']:.2f} bb per hand."),
+                         f"SPRT and fixed-n panels use the win pool, sigma={r['sigma_bb']:.2f} bb per hand."),
                 finding=finding, source=args.source)
     print(finding)
     print(oc.to_string())

@@ -54,14 +54,14 @@ def main():
                "h1_pvalue": test["pvalue"], "h1_mean_diff": test["mean_diff"],
                "h1_diff_ci_lo": test["ci_lo"], "h1_diff_ci_hi": test["ci_hi"],
                "h1_overconf_human": oc["human"], "h1_overconf_posterior": oc["posterior"]}
-    finding = (f"{metrics['h1_n_participants']} participants: Brier human {metrics['h1_brier_human']:.3f} vs "
+    finding = (f"{metrics['h1_n_participants']} simulated respondents: Brier human {metrics['h1_brier_human']:.3f} vs "
                f"posterior {metrics['h1_brier_posterior']:.3f}; Wilcoxon p={test['pvalue']:.3g}, mean difference "
-               f"{test['mean_diff']:.3f} [{test['ci_lo']:.3f}, {test['ci_hi']:.3f}]. Pilot-sized sample.")
+               f"{test['mean_diff']:.3f} [{test['ci_lo']:.3f}, {test['ci_hi']:.3f}]. Simulated judges, not a human study.")
     save_result("p2", EXP, metrics, {**cfg, "n_participants": metrics["h1_n_participants"]},
                 figures={"fig_h1_human": fig},
                 tables={"table_participants": t, "table_by_n": bn},
-                caption=(f"Left: per-participant mean Brier score, human vs Bayesian posterior (lower is better; "
-                         f"{metrics['h1_n_participants']} participants, {metrics['h1_n_rounds']} rounds). "
+                caption=(f"Left: per-participant mean Brier score, simulated human-like judge vs Bayesian posterior (lower is better; "
+                         f"{metrics['h1_n_participants']} simulated respondents, {metrics['h1_n_rounds']} rounds). "
                          f"Right: mean Brier by number of hands shown."),
                 finding=finding, source=args.source)
     print(finding)

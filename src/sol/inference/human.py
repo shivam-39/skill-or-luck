@@ -48,7 +48,7 @@ def by_n(df) -> pd.DataFrame:
 
 
 def fake_responses(rng, n_participants=12, n_rounds=10, sigma=14.9, m0=0.0, tau=0.0345):
-    """DEVELOPMENT ONLY: simulated participants (overconfident, noisy) for exercising the H1 script."""
+    """Simulated respondents (overconfident, noisy). Per decisions.md (2026-12-13) these are the reported H1 data: no human study was run."""
     from sol.inference.bayes import posterior_prob_positive
     rows = []
     for p in range(n_participants):

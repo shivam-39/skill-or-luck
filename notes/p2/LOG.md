@@ -68,3 +68,13 @@ Code: `bayes.py` gained `spike_slab_fit`, `spike_slab_prob_positive`, `discrete_
 - H1 still needs `data/human/responses.csv`.
 - P1 still needs to commit `fig_ground_truth.pdf` and `fig_e3_variance_reduction.pdf`.
 - Report text updated: 04 methods (resampling, SPRT OC, Bayesian stopping, spike-and-slab), 05_results_p2 (E4, E5, E7), abstract, introduction contribution (iii)-(iv), conclusion, and 07 limitations (ii)-(iii). The PDF has not been built (`latexmk` is missing).
+
+## 2026-12-13 - closing P1's open items for P2, PDF build, references
+- Synced with Shivam's main (205a590). Remotes: `origin` = shivam-39/skill-or-luck, `fork` = aditipagey1/skill-or-luck; work goes straight to main.
+- H1 is simulated by P1's decision: collate exempts `h1_human`; report (00, 01, 06, 07), H1 finding/caption and the `fake_responses` docstring say "simulated respondents". H1 rerun, numbers unchanged (12 respondents, Brier 0.256 vs 0.236, p=0.11).
+- P1 cross-review: mu defined in bb per hand in 02_problem.tex; E4 caption gives both sigmas (mirror 9.32 for peeking, win pool 9.02 for SPRT/OC). E4 rerun, metrics unchanged.
+- Figure captions in 05_results_p2.tex and the H1 figure are now the full caption.md text.
+- PDF built with tectonic (`cd report && tectonic main.tex`): 14 pages, clean log, all 97 `\res` keys defined. `make report` still calls latexmk, which is not installed here.
+- refs.bib: all 12 entries verified (AIVAT, DeepStack, Libratus, Wald, Johari et al., Malek et al., Efron 1979/2010, Kunsch, Brier, Tversky-Kahneman, Feller); P2 entries completed with volume, pages and DOI.
+- Tests: 65 passed, 1 skipped (P1's stub test; stub deleted by P1). `scripts/check_manifest.py`: 11/11; collate OK.
+- Remaining: title page still shows "P1 Name / P2 Name" in main.tex; optional test that the app calls `sol.inference.bayes.posterior_prob_positive`; whether to collect real H1 data instead of simulated respondents (team decision).

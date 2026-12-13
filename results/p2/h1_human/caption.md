@@ -1,1 +1,1 @@
-Left: per-participant mean Brier score, human vs Bayesian posterior (lower is better; 12 participants, 120 rounds). Right: mean Brier by number of hands shown.
+Left: per-participant mean Brier score, simulated human-like judge vs Bayesian posterior (lower is better; 12 simulated respondents, 120 rounds). Right: mean Brier by number of hands shown.

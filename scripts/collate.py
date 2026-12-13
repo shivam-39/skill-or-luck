@@ -17,7 +17,7 @@ for exp_id, spec in manifest.items():
         errors.append(f"{exp_id}: no metrics.json")
         continue
     cfg = json.loads((d / "config.json").read_text())
-    if cfg.get("data_source") == "synthetic" and exp_id not in ("eq_validation", "perf"):
+    if cfg.get("data_source") == "synthetic" and exp_id not in ("eq_validation", "perf", "h1_human"):
         errors.append(f"{exp_id}: still on synthetic data")
     m = json.loads((d / "metrics.json").read_text())
     for k in spec["keys"]:
