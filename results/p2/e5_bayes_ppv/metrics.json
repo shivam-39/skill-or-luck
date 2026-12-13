@@ -14,5 +14,20 @@
   "e5_ece_oracle": 0.0022520138570214935,
   "e5_brier_normal": 0.24246388931900137,
   "e5_brier_spike": 0.20425964174478312,
-  "e5_brier_oracle": 0.19948993607540336
+  "e5_brier_oracle": 0.19948993607540336,
+  "e5_ece_spike_min": 0.06819066557383581,
+  "e5_ece_spike_max": 0.25699922624193766,
+  "e5_ece_spike_n1k": 0.25699922624193766,
+  "e5_ece_normal_n1k": 0.2068659332397071,
+  "e5_ece_spike_large_min": 0.06819066557383581,
+  "e5_ece_spike_large_max": 0.12897967642225167,
+  "e5_ece_normal_min": 0.19251585391910295,
+  "e5_ece_normal_max": 0.2068659332397071,
+  "e5_pi0_eb_min": 6.5003682703574855e-12,
+  "e5_pi0_eb_max": 0.9532510584325986,
+  "e5_pi0_eb_n1k": 0.9532510584325986,
+  "e5_pi0_eb_n3k": 6.5003682703574855e-12,
+  "e5_ece_spike_truepi0": 0.013071290313700834,
+  "e5_ece_spike_truepi0_large_min": 0.013071290313700834,
+  "e5_ece_spike_truepi0_large_max": 0.027987331303270146
 }

@@ -9,14 +9,14 @@
       10000,
       50000
     ],
-    "sigma_bb": 14.9,
+    "sigma_bb": "win_pool",
     "prior_m0_bb100": 0.0,
-    "prior_tau_bb100": 3.45,
+    "prior_tau_bb100": "e5_population",
     "slope": 1.6,
     "noise_sd": 1.0
   },
   "n_participants": 12,
-  "git_commit": "c3eb932",
-  "timestamp": "2026-12-13T01:54:01",
+  "git_commit": "7de34d2",
+  "timestamp": "2026-12-13T11:43:08",
   "data_source": "synthetic"
 }

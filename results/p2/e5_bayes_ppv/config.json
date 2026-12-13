@@ -55,7 +55,7 @@
   "m0_true_bb": -8.673617379884035e-19,
   "tau_true_bb": 0.03059411708155671,
   "pi0_true": 0.4,
-  "git_commit": "52b7544",
-  "timestamp": "2026-12-12T14:53:54",
+  "git_commit": "7de34d2",
+  "timestamp": "2026-12-13T11:42:41",
   "data_source": "ground_truth"
 }

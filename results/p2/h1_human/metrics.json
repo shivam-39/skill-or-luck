@@ -1,16 +1,16 @@
 {
   "h1_n_participants": 12,
   "h1_n_rounds": 120,
-  "h1_brier_human": 0.2559356755618473,
-  "h1_brier_posterior": 0.23623403046404634,
-  "h1_pvalue": 0.10986328125,
-  "h1_mean_diff": 0.019701645097800945,
-  "h1_diff_ci_lo": -0.0019781619062574233,
-  "h1_diff_ci_hi": 0.043713765103555256,
-  "h1_overconf_human": 0.22557747130974512,
-  "h1_overconf_posterior": 0.08612331807342236,
+  "h1_brier_human": 0.2501395384371789,
+  "h1_brier_posterior": 0.2292425814669107,
+  "h1_pvalue": 0.1513671875,
+  "h1_mean_diff": 0.020896956970268166,
+  "h1_diff_ci_lo": -0.0013837280432511445,
+  "h1_diff_ci_hi": 0.045785606676151724,
+  "h1_overconf_human": 0.24560740686007634,
+  "h1_overconf_posterior": 0.11624640905106824,
   "h1_judge_slope": 1.6,
   "h1_judge_noise_sd": 1.0,
-  "h1_env_sigma_bb": 14.9,
-  "h1_env_tau_bb100": 3.45
+  "h1_env_sigma_bb": 9.01994631973773,
+  "h1_env_tau_bb100": 3.059411708155671
 }

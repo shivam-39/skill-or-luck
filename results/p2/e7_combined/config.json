@@ -2,11 +2,11 @@
   "mu_bb100": 5,
   "alpha": 0.05,
   "power": 0.8,
-  "R": 500,
+  "R": 2000,
   "eb_prior_m0_bb": 0.0,
   "eb_prior_tau_bb100": 3.0,
   "eb_threshold": 0.95,
-  "R_cal": 500,
+  "R_cal": 1000,
   "win": "o25_a70_b05_c07_vs_ref",
   "c": 4.666780973773133,
   "c_source": "P1 E3 metrics e3_c_cv",
@@ -19,7 +19,7 @@
     "both": 8.830260089199163
   },
   "sigma_source": "P1 E3 metrics",
-  "git_commit": "c3eb932",
-  "timestamp": "2026-12-13T01:53:41",
+  "git_commit": "7de34d2",
+  "timestamp": "2026-12-13T11:43:06",
   "data_source": "ground_truth"
 }
