@@ -3,16 +3,13 @@ Each answer is appended to data/human/responses.csv (override with SOL_RESPONSES
 import datetime
 import os
 import pathlib
-import sys
 import uuid
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from posterior import posterior_prob_positive  # noqa: E402  (stub until P2's bayes module lands)
+from sol.inference.bayes import posterior_prob_positive
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RESPONSES = pathlib.Path(os.environ.get("SOL_RESPONSES", ROOT / "data/human/responses.csv"))
@@ -85,7 +82,7 @@ if ss.stage == "guess":
         mu = true_mu[cur["matchup_id"]]
         x = cur["x"]
         xbar = x.mean()
-        post = posterior_prob_positive(xbar, len(x), x.std(ddof=1), prior)
+        post = posterior_prob_positive(xbar, len(x), x.std(ddof=1), prior=prior)
         label = int(mu > 0)
         row = {"participant_id": ss.pid, "round": ss.round + 1,
                "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
