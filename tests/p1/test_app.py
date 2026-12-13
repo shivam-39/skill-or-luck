@@ -7,14 +7,14 @@ APP = pathlib.Path(__file__).resolve().parents[2] / "app"
 
 
 def test_dashboard_runs():
-    at = AppTest.from_file(str(APP / "pages/1_Dashboard.py")).run(timeout=30)
+    at = AppTest.from_file(str(APP / "app_pages/dashboard.py")).run(timeout=30)
     assert not at.exception
 
 
 def test_game_plays_10_rounds_and_writes_csv(tmp_path, monkeypatch):
     out = tmp_path / "responses.csv"
     monkeypatch.setenv("SOL_RESPONSES", str(out))
-    at = AppTest.from_file(str(APP / "pages/2_Skill_or_Luck.py")).run(timeout=30)
+    at = AppTest.from_file(str(APP / "app_pages/skill_or_luck.py")).run(timeout=30)
     at.checkbox(key="consent").check().run(timeout=30)
     for r in range(10):
         at.slider(key=f"guess_{r}").set_value(70).run(timeout=30)
